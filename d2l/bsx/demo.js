@@ -23,7 +23,7 @@
     if (u.href !== location.href) location.replace(u.href);
   });
   localStorage.setItem("XSRF.Token", "demo-xsrf");
-  const preset = { theme: q.get("bsxtheme") || "dark", wideCards: Boolean(q.get("bsxwide")), gradescope: true, ed: { on: true, token: "demo-token", region: "us", map: {} } };
+  const preset = { theme: q.get("bsxtheme") || "dark", wideCards: Boolean(q.get("bsxwide")), gradescope: true, ed: { on: true, hasToken: true, token: "demo-token", region: "us", map: {} } };
   const read = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
   window.chrome = {
     storage: { local: {
@@ -35,7 +35,8 @@
       sendMessage: async (msg) => {
         if (msg.type === "bsx-gradescope") { const html = F.gradescope(msg.path); return html ? { status: 200, url: "https://www.gradescope.com" + msg.path, html } : { status: 200, url: "https://www.gradescope.com/login", html: "" }; }
         if (msg.type === "bsx-ed") { const json = F.ed(msg.path); return json ? { json } : { error: "Ed returned 404" }; }
-        if (msg.type === "bsx-badge" || msg.type === "bsx-access") return null;
+        if (msg.type === "bsx-ed-has") return { hasToken: true };
+        if (msg.type === "bsx-ed-save" || msg.type === "bsx-badge" || msg.type === "bsx-access") return { ok: true };
         return { error: "Not available in this demo." };
       },
     },
@@ -66,8 +67,34 @@
   const setAttr = Element.prototype.setAttribute;
   Element.prototype.setAttribute = function (name, value) { return setAttr.call(this, name, this instanceof HTMLImageElement && String(name).toLowerCase() === "src" ? imageFor(String(value)) : value); };
   // Demo-only layout fixes, added to the wrapper shadow root once it exists.
-  const DEMO_CSS = "/* Canvas dashboard cards are a fixed 262px wide (canvas-lms dashboard_card.scss); Wide Cards keeps its 380px+ columns. */\n.app:not([data-wide=\"on\"]) .cards { grid-template-columns: repeat(auto-fill, 262px); justify-content: start; }\n.app[data-wide=\"on\"] .cards { grid-template-columns: repeat(auto-fill, minmax(min(380px, 100%), 1fr)); }\n/* Like Canvas: when two cards do not fit, one card fills the row. */\n@media (max-width: 620px) { .app[data-wide] .cards { grid-template-columns: minmax(0, 1fr) !important; } }\n/* Too narrow for menu + page + sidebar: the sidebar moves below the page, and the grade total moves above the grades. */\n/* !important: the extension re-adds its own sheet after this one, and its .totalbox.top { display: none } would otherwise hide both totals. */\n@media (max-width: 1180px) { .layout { flex-wrap: wrap; } .layout > .right { width: 100%; flex: 1 0 100%; } .totalbox.top { display: block !important; } .right .totalbox { display: none !important; } }\n/* Rows of controls wrap, and wide tables scroll sideways instead of spilling out of the page. */\n.content .row { flex-wrap: wrap; } select.pick { max-width: 100%; }\n/* The page column never grows past the frame; long headings wrap. */\n.layout { max-width: 100%; box-sizing: border-box; } .layout > .content { min-width: 0 !important; max-width: 100%; }\n.dhead { flex-wrap: wrap; min-width: 0; } .content h1 { white-space: normal !important; overflow-wrap: anywhere; min-width: 0; max-width: 100%; }\n.content .row > * { min-width: 0; max-width: 100%; }\n@media (max-width: 760px) { .content select.pick { width: 100%; } .content .row { gap: 8px; } }\n@media (max-width: 760px) { table.grid { display: block; overflow-x: auto; } }";
-  setInterval(() => { const r = document.getElementById("bsx-root")?.shadowRoot; if (r && !r.getElementById("bsx-demo-css")) { const s = document.createElement("style"); s.id = "bsx-demo-css"; s.textContent = DEMO_CSS; r.append(s); } }, 100);
+  const DEMO_CSS = "/* Fill the two-class demo cleanly while keeping the sidebar (To Do / Tasks Panel) to the right of the cards above 860px. */\n.app:not([data-wide=\"on\"]) .cards { grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); }\n.app[data-wide=\"on\"] .cards { grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); }\n@media (max-width: 620px) { .app[data-wide] .cards { grid-template-columns: minmax(0, 1fr) !important; } }\n@media (min-width: 861px) and (max-width: 1120px) { .layout { gap: 20px; padding: 18px 20px; } .right { width: 268px; } }\n@media (max-width: 860px) { .layout { flex-wrap: wrap; } .layout > .right { width: 100%; flex: 1 0 100%; } .totalbox.top { display: block !important; } .right .totalbox { display: none !important; } }\n/* Rows of controls wrap, and wide tables scroll sideways instead of spilling out of the page. */\n.content .row { flex-wrap: wrap; } select.pick { max-width: 100%; }\n/* The page column never grows past the frame; long headings wrap. */\n.layout { max-width: 100%; box-sizing: border-box; } .layout > .content { min-width: 0 !important; max-width: 100%; }\n.dhead { flex-wrap: wrap; min-width: 0; } .content h1 { white-space: normal !important; overflow-wrap: anywhere; min-width: 0; max-width: 100%; }\n.content .row > * { min-width: 0; max-width: 100%; }\n@media (max-width: 760px) { .content select.pick { width: 100%; } .content .row { gap: 8px; } }";
+  // When opened full size (not framed), offer a clear exit back to the portfolio, layered above #bsx-root.
+  let exitLink = null;
+  if (!framed) {
+    const style = document.createElement("style");
+    style.id = "bsx-demo-exit-css";
+    style.textContent = "#bsx-demo-exit{position:fixed;right:22px;bottom:14px;z-index:2147483647;padding:5px 10px;font:12px/1.35 ui-monospace,'Cascadia Mono',Consolas,monospace;color:#c7d9c7;background:#141c15;border:1px solid #3c543e;box-shadow:2px 2px 0 rgba(7,11,8,.75);text-decoration:none;cursor:pointer}#bsx-demo-exit:hover,#bsx-demo-exit:focus-visible{color:#8ee08a;border-color:#8ee08a}#bsx-demo-exit:focus-visible{outline:2px solid #8ee08a;outline-offset:2px}";
+    document.head.append(style);
+    exitLink = document.createElement("a");
+    exitLink.id = "bsx-demo-exit";
+    exitLink.href = "/#brightspace-canvas-wrapper";
+    exitLink.textContent = "← Exit full size";
+    exitLink.setAttribute("aria-label", "Exit full size and return to portfolio");
+    exitLink.addEventListener("click", (ev) => {
+      if (window.opener && !window.opener.closed) {
+        ev.preventDefault();
+        try { window.opener.focus(); } catch {}
+        window.close();
+        setTimeout(() => { location.href = exitLink.href; }, 120);
+      }
+    });
+    document.documentElement.append(exitLink);
+  }
+  setInterval(() => {
+    const r = document.getElementById("bsx-root")?.shadowRoot;
+    if (r && !r.getElementById("bsx-demo-css")) { const s = document.createElement("style"); s.id = "bsx-demo-css"; s.textContent = DEMO_CSS; r.append(s); }
+    if (exitLink && document.documentElement.lastElementChild !== exitLink) document.documentElement.append(exitLink);
+  }, 100);
   // Record whether the wrapper rendered, for automated checks.
   setTimeout(() => {
     const r = document.getElementById("bsx-root")?.shadowRoot;

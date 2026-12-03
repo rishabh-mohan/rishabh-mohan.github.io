@@ -16,9 +16,12 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const supported = matchMedia('(min-width: 900px) and (min-height: 640px) and (aspect-ratio > 5/4)');
 // ?view=krillion shows the mobile page instead; the grid, its keys and the scenery stay idle.
 const krillView = document.documentElement.classList.contains('krill-view');
+// Start with Brightspace Canvas Wrapper (project 0) in slot 1 (the Demo slot) on initial load.
 const order = projects.map((_, index) => index);
+if (order.length > 1) [order[0], order[1]] = [order[1], order[0]];
 let selected = null;
 let openSlot = null;
+let closingCleanup = null;
 let busy = false;
 let animationToken = 0;
 let paused = false;
@@ -56,7 +59,8 @@ function embedFrame(project, lazy) {
   const open = node('a', 'Open full size ↗', 'embed-open');
   open.href = project.embed;
   open.target = '_blank';
-  open.rel = 'noopener';
+  // Same-origin demo page: keep window.opener so its "Exit full size" button can close the tab cleanly.
+  open.rel = 'opener';
   frame.append(view, open);
   return frame;
 }
@@ -212,7 +216,7 @@ function makeCard(slot) {
 // swaps them; dropping anywhere else (or Escape) glides it back to its cell.
 let drag = null;
 function startDrag(event, slot, card, grip) {
-  if (event.button !== 0 || busy || openSlot !== null || drag) return;
+  if (event.button !== 0 || busy || openSlot !== null || closingCleanup || drag) return;
   event.preventDefault();
   grip.setPointerCapture(event.pointerId);
   drag = { slot, card, grip, id: event.pointerId, x: event.clientX, y: event.clientY, moved: false, over: null,
@@ -326,7 +330,7 @@ async function typeTo(element, target, duration, valid = () => true) {
 
 // dropAt: where a dragged window was let go, so it slides into its new cell from there.
 async function runSwaps(pairs, nextTheme, dropAt) {
-  if (busy || openSlot !== null) return;
+  if (busy || openSlot !== null || closingCleanup) return;
   busy = true;
   shuffleButton.disabled = true;
   selectSlot(null);
@@ -382,7 +386,7 @@ document.addEventListener('keydown', event => {
     if (event.key === 'Escape') requestClose();
     return;
   }
-  if (busy || !themeMenu.hidden || event.target.closest('input, textarea, select, [contenteditable]')) return;
+  if (busy || closingCleanup || !themeMenu.hidden || event.target.closest('input, textarea, select, [contenteditable]')) return;
   // Digit row by character (works on any layout); numpad by physical key, so it works with NumLock off too
   // (NumLock off sends End, ArrowDown, PageDown, ... as the key).
   const digit = /^[1-6]$/.test(event.key) ? event.key : /^Numpad([1-6])$/.exec(event.code)?.[1];
@@ -458,6 +462,7 @@ const slugOf = project => project.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')
 
 function openProject(slot, pushHistory = true) {
   if (openSlot !== null || busy || !supported.matches) return;
+  if (closingCleanup) closingCleanup();
   if (pushHistory) history.pushState({ expanded: true }, '', '#' + slugOf(projects[order[slot]]));
   selectSlot(null);
   const start = grid.children[slot].getBoundingClientRect();
@@ -506,19 +511,54 @@ function openProject(slot, pushHistory = true) {
   }
 }
 
-function closeProject() {
-  if (openSlot === null) return;
+function closeProject(instant = false) {
+  if (openSlot === null) {
+    if (instant && closingCleanup) closingCleanup();
+    return;
+  }
   const slot = openSlot;
   openSlot = null;
   animationToken++;
   expanded.getAnimations().forEach(animation => animation.cancel());
-  expanded.hidden = true;
-  content.replaceChildren();
-  detailNav.replaceChildren();
-  grid.inert = false;
-  shuffleButton.disabled = false;
-  if (supported.matches) grid.children[slot].querySelector('button').focus();
+  const finish = () => {
+    closingCleanup = null;
+    expanded.classList.remove('closing');
+    expanded.hidden = true;
+    content.replaceChildren();
+    detailNav.replaceChildren();
+    grid.inert = false;
+    shuffleButton.disabled = false;
+    if (supported.matches) grid.children[slot].querySelector('button').focus();
+    drawForest(forestTime);
+  };
+  if (instant || reduced.matches || !supported.matches) {
+    finish();
+    return;
+  }
+  expanded.classList.add('closing');
   drawForest(forestTime);
+  const target = grid.children[slot].getBoundingClientRect();
+  const end = desk.getBoundingClientRect();
+  const dx = target.left - end.left;
+  const dy = target.top - end.top;
+  const sx = end.width ? target.width / end.width : 1;
+  const sy = end.height ? target.height / end.height : 1;
+  const move = expanded.animate([
+    { transformOrigin: 'top left', transform: 'none' },
+    { transformOrigin: 'top left', transform: 'translate(' + dx + 'px,' + dy + 'px) scale(' + sx + ',' + sy + ')' }
+  ], { duration: 240, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' });
+  const fade = expanded.animate([
+    { opacity: 1 },
+    { opacity: 1, offset: .58 },
+    { opacity: 0 }
+  ], { duration: 240, easing: 'ease-out', fill: 'forwards' });
+  const cleanup = () => {
+    move.cancel();
+    fade.cancel();
+    finish();
+  };
+  closingCleanup = cleanup;
+  move.finished.then(() => { if (closingCleanup === cleanup) cleanup(); }, () => {});
 }
 
 function clearProjectHash() {
@@ -534,14 +574,14 @@ function requestClose() {
 function syncFromHash() {
   const index = projects.findIndex(project => slugOf(project) === location.hash.slice(1));
   const slot = index < 0 ? null : order.indexOf(index);
-  if (openSlot !== null && openSlot !== slot) closeProject();
+  if (openSlot !== null && openSlot !== slot) closeProject(slot !== null);
   if (slot !== null && openSlot === null) openProject(slot, false);
 }
 
 closeButton.addEventListener('click', requestClose);
 window.addEventListener('popstate', syncFromHash);
 supported.addEventListener('change', event => {
-  if (!event.matches) { closeProject(); clearProjectHash(); endDrag(); }
+  if (!event.matches) { closeProject(true); clearProjectHash(); endDrag(); }
 });
 
 // The expanded view's title gets the same icon slot as the grid windows.
@@ -868,7 +908,7 @@ const menuItems = () => Array.from(themeMenu.querySelectorAll('button'));
 const pickableItems = () => menuItems().filter(item => item.getAttribute('aria-disabled') !== 'true');
 
 function openThemeMenu() {
-  if (!themeMenu.hidden || busy || openSlot !== null || shuffleButton.disabled) return;
+  if (!themeMenu.hidden || busy || openSlot !== null || closingCleanup || shuffleButton.disabled) return;
   menuItems().forEach(item => {
     const current = item.dataset.theme === currentTheme;
     item.setAttribute('aria-checked', String(current));
@@ -1178,7 +1218,7 @@ function drawForest(time) {
     const shipTime = reduced.matches ? 2.7 : Math.max(0, time - postmodernStartedAt);
     paintPostmodernShips(context, shipTime, width, height, top, bottom, sceneVisibility);
     drawPostmodernShell(left, top, right, bottom, shipTime);
-    if (expanded.hidden) drawGutters(left, top, gridWidth, gridHeight, shipTime);
+    if (expanded.hidden || expanded.classList.contains('closing')) drawGutters(left, top, gridWidth, gridHeight, shipTime);
     drawWeather(width, height, top, time);
     return;
   }
@@ -1227,7 +1267,7 @@ function drawForest(time) {
     const box = { left, top, right, bottom };
     for (const name of ['tl', 'tr', 'br', 'bl']) drawSnowCornerAt(name, box, side, end, time);
   }
-  if (expanded.hidden) drawGutters(left, top, gridWidth, gridHeight);
+  if (expanded.hidden || expanded.classList.contains('closing')) drawGutters(left, top, gridWidth, gridHeight);
   drawWeather(width, height, top, time);
 }
 

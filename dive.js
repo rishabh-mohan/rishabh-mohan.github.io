@@ -28,8 +28,8 @@
   // with a density glyph. Details (eyes, antennae, legs) go on top as plain characters.
   const FILL_RAMP = ' .:-=+*#'; // calm: the backing tone carries the shape, glyphs add shading
   const LIGHT = [-.45, -.7, .55];
-  const PINK = ['#5c1530', '#8f2348', '#d23e70', '#ff6f9c', '#ffc6d8'];
-  const GOLD = ['#5e3c0a', '#9a6a18', '#e0a838', '#ffd166', '#fff1b8'];
+  const PINK = ['#42061e', '#8e0b3a', '#cc1454', '#ff2d6f', '#ff6e9c', '#ffc8dc'];
+  const GOLD = ['#3d2102', '#7e4806', '#c27a0e', '#f5ad22', '#ffd65c', '#fff4c2'];
   // prims: [{ x, y, rx, ry, rot?, box? , bias? }] in css px relative to (ox, oy); flip mirrors x.
   const solid = (g, prims, ox, oy, tones, { flip = false, fx = 3.6, fy = 5, font = 6 } = {}) => {
     const cells = new Map();
@@ -66,104 +66,196 @@
   };
   const FLIP = { '(': ')', ')': '(', '/': '\\', '\\': '/', '<': '>', '>': '<', '`': "'", "'": '`' };
 
-  // Krill, facing left: carapace, five tapering abdomen segments and a fan tail, curving gently down.
-  const KRILL_BODY = [
-    { x: 4, y: 0, rx: 5, ry: 2.4, rot: -.15 },
-    { x: 15, y: -1, rx: 12, ry: 7.5, rot: .04 },
-    { x: 28, y: 0, rx: 8.5, ry: 6.6, rot: .1 },
-    { x: 37, y: 1.5, rx: 7.5, ry: 6, rot: .18 },
-    { x: 45, y: 3.5, rx: 6.5, ry: 5.2, rot: .28 },
-    { x: 52, y: 6, rx: 5.5, ry: 4.4, rot: .4 },
-    { x: 57, y: 9.5, rx: 4.6, ry: 3.6, rot: .6 },
-    { x: 61, y: 14, rx: 6, ry: 2.6, rot: 1.05, bias: .1 },
-    { x: 57, y: 15, rx: 5, ry: 2.2, rot: .2, bias: .05 },
-  ];
-  const krillMarks = (tones, eye) => [
-    [7, -2, '@', eye],
-    ...[22.5, 32.5, 41.5, 49].map((x, i) => [x, -5 + i * 1.6, ')', tones[1]]),
-    ...[10, 16, 22, 28, 34].map(x => [x, 8.5, '/', tones[2]]),
-    ...[[-3, -3], [-8, -6], [-13, -9], [-18, -12], [-23, -15], [-28, -17]].map(([x, y]) => [x, y, '`', tones[3]]),
-    ...[[-4, 1], [-9, 1], [-14, 0]].map(([x, y]) => [x, y, '-', tones[2]]),
-  ];
-  // The big krill (facing left) as an ASCII cell map. Shape and shading come from OpenKrillion's krill
-  // (scripts/pixel-art.mjs, shrimp('red')) with its witch hat left out, sampled onto this grid:
-  //   OpenKrillion, https://github.com/VulcanEon/openkrillion.com-service
-  //   MIT License, Copyright (c) 2026 OpenKrillion contributors. Permission is hereby granted, free of charge,
-  //   to any person obtaining a copy of this software ... to deal in the Software without restriction.
-  //   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND. (Full text: the repo's LICENSE.)
-  // 0-4 body shade (0 = outline/seam, 4 = highlight), e eye, a antenna / rostrum / tail-fan edge, l leg.
-  const KRILL_MAP = [
-    '        aaaaaaa',
-    '     aaaa',
-    '   aaa      aaaaaa',
-    '  aa   aaaaaa',
-    ' aa  aaa',
-    ' a aaa',
-    ' a a aaaaaaaa',
-    ' a aaa',
-    ' aa aa',
-    '  aaaaa   01333333',
-    ' aaaa34411133333333',
-    '  aa334e333233333222',
-    'aaaaaa33222221011222',
-    '  aaaa22222201333332',
-    'aaaaaa000132303333332',
-    '       ll0l1311010102',
-    '       l l l323333322',
-    '      llll l333333220',
-    '      l l l3321111220',
-    '   a0003 33331332102',
-    '  a3aa33333333322222',
-    ' a0033a33201222221',
-    ' aaaaa3a222010222',
-    '   aaa0100002122',
-  ];
-  const KRILL_COLS = Math.max(...KRILL_MAP.map(r => r.length)), KRILL_ROWS = KRILL_MAP.length;
-  const KRILL_CELLS = (() => {
-    const at = (i, j) => (KRILL_MAP[j] || '')[i] || ' ';
-    const body = (i, j) => /[0-4e]/.test(at(i, j));
-    const cells = [];
-    for (let j = 0; j < KRILL_ROWS; j++) for (let i = 0; i < KRILL_COLS; i++) {
-      const c = at(i, j);
-      if (c === ' ') continue;
-      if (c === 'a' || c === 'l') {
-        const n = (di, dj) => at(i + di, j + dj) === c;
-        const flat = n(-1, 0) || n(1, 0), tall = n(0, -1) || n(0, 1);
-        const line = c === 'l' ? '/' : flat && !tall ? '-' : tall && !flat ? '|' : n(1, -1) || n(-1, 1) ? '/' : n(-1, -1) || n(1, 1) ? '\\' : '`';
-        cells.push({ i, j, line, tone: c === 'a' ? 3 : 2 });
-        continue;
+  // The big krill (facing left), built parametrically on a 38x38 shaded-ASCII cell grid to match
+  // Krillion's curled silhouette: two sweeping antennae, pointed rostrum, bold dark eye, glossy
+  // carapace, five overlapping C-curved abdomen segments with dark creases, four crisp legs inside
+  // the open hollow, and a notched forked tail fan.
+  const KRILL_N = 38;
+  const KRILL_DATA = (() => {
+    const N = KRILL_N;
+    // Grid stores per-cell info: kind ('body' | 'seam' | 'eye' | 'stroke'), v (0..1 light), ch (optional)
+    const grid = Array.from({ length: N }, () => Array(N).fill(null));
+    const put = (i, j, cell) => { if (i >= 0 && i < N && j >= 0 && j < N) grid[j][i] = cell; };
+
+    // Stamp a smooth curve (stroke) with directional ASCII character; only writes where empty (or forced).
+    const stampCurve = (pts, r, tone, force = false) => {
+      for (let k = 0; k < pts.length; k++) {
+        const [x, y] = pts[k];
+        const [px, py] = pts[Math.max(0, k - 1)], [nx, ny] = pts[Math.min(pts.length - 1, k + 1)];
+        const dx = nx - px, dy = ny - py, ang = Math.atan2(dy, dx);
+        const a = ((ang % Math.PI) + Math.PI) % Math.PI;
+        const ch = a < .35 || a > Math.PI - .35 ? '-' : a < 1.15 ? '\\' : a < 1.98 ? '|' : '/';
+        const cx = x * N, cy = y * N, rad = r * N;
+        for (let j = Math.floor(cy - rad); j <= Math.ceil(cy + rad); j++) {
+          for (let i = Math.floor(cx - rad); i <= Math.ceil(cx + rad); i++) {
+            if (i < 0 || i >= N || j < 0 || j >= N) continue;
+            if (Math.hypot(i + .5 - cx, j + .5 - cy) <= rad) {
+              if (force || !grid[j][i]) grid[j][i] = { kind: 'stroke', tone, ch };
+            }
+          }
+        }
       }
-      let depth = 0;
-      while (depth < 3 && [[1, 0], [-1, 0], [0, 1], [0, -1]].every(([di, dj]) => body(i + di * (depth + 1), j + dj * (depth + 1)))) depth++;
-      const lit = (body(i - 1, j) ? 0 : .22) + (body(i, j - 1) ? 0 : .26) - (body(i + 1, j) ? 0 : .14) - (body(i, j + 1) ? 0 : .22);
-      // Shade from the source pixels, softened a little by the cell's own lighting.
-      const src = c === 'e' ? 3 : +c;
-      cells.push({ i, j, eye: c === 'e', v: clamp(src / 4 * .75 + lit * .5 + depth * .04 + .05) });
+    };
+    const bezier = (p0, p1, p2, p3, steps = 48) => Array.from({ length: steps + 1 }, (_, k) => {
+      const t = k / steps, q = 1 - t;
+      return [
+        q ** 3 * p0[0] + 3 * q * q * t * p1[0] + 3 * q * t * t * p2[0] + t ** 3 * p3[0],
+        q ** 3 * p0[1] + 3 * q * q * t * p1[1] + 3 * q * t * t * p2[1] + t ** 3 * p3[1],
+      ];
+    });
+    const segPts = (a, b, c, steps = 20) => Array.from({ length: steps + 1 }, (_, k) => {
+      const t = k / steps, q = 1 - t;
+      return [q * q * a[0] + 2 * q * t * b[0] + t * t * c[0], q * q * a[1] + 2 * q * t * b[1] + t * t * c[1]];
+    });
+
+    // 1. Antennae (two graceful parallel sweeping arcs), rostrum, and four neat legs.
+    // Normalized to fill ~[0.10..0.90] so the krill uses almost the full 38x38 grid.
+    stampCurve(bezier([.29, .45], [.12, .29], [.27, .06], [.61, .11]), .024, 3);
+    stampCurve(bezier([.32, .44], [.21, .31], [.37, .17], [.69, .22]), .022, 3);
+    stampCurve(segPts([.28, .48], [.20, .465], [.12, .445]), .022, 3);
+    // Four slender legs neatly angled down-left inside the open C-curve hollow.
+    stampCurve(segPts([.40, .57], [.34, .615], [.27, .64]), .020, 3);
+    stampCurve(segPts([.46, .585], [.42, .645], [.38, .695]), .019, 3);
+    stampCurve(segPts([.515, .60], [.48, .66], [.445, .71]), .019, 2);
+    stampCurve(segPts([.565, .62], [.535, .675], [.505, .715]), .018, 2);
+
+    // 2. Body parts stamped in back-to-front order (tail -> segments 5..1 -> carapace) so each
+    // overlapping shell plate carves a crisp dark crease against the segment behind it.
+    const stampEllipsoid = (cx, cy, rx, ry, rot, { seam = false, bias = 0, hiX = -.42, hiY = -.68 } = {}) => {
+      const c = Math.cos(rot), s = Math.sin(rot);
+      const R = Math.max(rx, ry) + .04;
+      const i0 = Math.max(0, Math.floor((cx - R) * N)), i1 = Math.min(N - 1, Math.ceil((cx + R) * N));
+      const j0 = Math.max(0, Math.floor((cy - R) * N)), j1 = Math.min(N - 1, Math.ceil((cy + R) * N));
+      for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) {
+        const dx = (i + .5) / N - cx, dy = (j + .5) / N - cy;
+        const lx = (dx * c + dy * s) / rx, ly = (-dx * s + dy * c) / ry;
+        const q = lx * lx + ly * ly;
+        if (q > 1) continue;
+        // Thin dark shadow edge where this plate overlaps the one behind it.
+        if (seam && q > .76 && grid[j][i] && grid[j][i].kind === 'body') {
+          grid[j][i] = { kind: 'body', v: Math.min(grid[j][i].v, .14), seam: true };
+          continue;
+        }
+        const nz = Math.sqrt(1 - q);
+        // Smooth pillow lighting: bright upper-outer dome, vibrant saturated midtone, darker underside.
+        const diff = Math.max(0, lx * hiX + ly * hiY + nz * .62);
+        const spec = Math.pow(Math.max(0, lx * -.32 + ly * -.56 + nz * .76), 5) * .22;
+        const v = clamp(.16 + diff * .72 + spec + bias);
+        grid[j][i] = { kind: 'body', v };
+      }
+    };
+
+    // Forked tail fan: lower slender fin + upper plump paddle, with a clean V-notch on the left.
+    stampEllipsoid(.325, .865, .078, .034, .22, { bias: -.04 });
+    stampEllipsoid(.318, .775, .050, .105, -.48, { bias: .06 });
+
+    // Five articulated abdomen segments curving smoothly up the right side.
+    stampEllipsoid(.455, .875, .072, .062, 1.55, { seam: true, bias: -.02 });
+    stampEllipsoid(.575, .840, .086, .074, 1.12, { seam: true, bias: .02 });
+    stampEllipsoid(.682, .748, .095, .084, .62, { seam: true, bias: .04 });
+    stampEllipsoid(.732, .622, .102, .108, .12, { seam: true, bias: .05 });
+    stampEllipsoid(.658, .498, .106, .120, -.38, { seam: true, bias: .06 });
+
+    // Carapace (head): tapered snout + plump rounded upper dome.
+    stampEllipsoid(.355, .492, .148, .086, .20, { bias: .02 });
+    stampEllipsoid(.492, .462, .148, .122, -.12, { seam: true, bias: .06 });
+
+    // 3. Crisp 1-cell dark outline on the outer boundary of body cells so the silhouette pops cleanly.
+    const isBody = (i, j) => i >= 0 && i < N && j >= 0 && j < N && grid[j][i]?.kind === 'body';
+    const cells = [];
+    for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+      const c = grid[j][i];
+      if (!c) continue;
+      if (c.kind === 'body') {
+        const edge = !isBody(i - 1, j) || !isBody(i + 1, j) || !isBody(i, j - 1) || !isBody(i, j + 1);
+        const topEdge = !isBody(i, j - 1) && isBody(i, j + 1);
+        const botEdge = !isBody(i, j + 1) && isBody(i, j - 1);
+        const v = c.seam ? .08 : botEdge ? Math.min(c.v, .22) : edge && !topEdge ? Math.min(c.v, .32) : c.v;
+        cells.push({ i, j, kind: 'body', v, edge: edge && !topEdge, seam: Boolean(c.seam) });
+      } else {
+        cells.push({ i, j, kind: 'stroke', tone: c.tone, ch: c.ch });
+      }
     }
-    return cells;
+
+    // 4. Bold round dark eye stamped cleanly over the front-left carapace.
+    const eyeCx = .382 * N, eyeCy = .478 * N, eyeR = .062 * N;
+    const eyeSet = new Set();
+    for (let j = Math.floor(eyeCy - eyeR - 1); j <= Math.ceil(eyeCy + eyeR + 1); j++) {
+      for (let i = Math.floor(eyeCx - eyeR - 1); i <= Math.ceil(eyeCx + eyeR + 1); i++) {
+        if (Math.hypot(i + .5 - eyeCx, j + .5 - eyeCy) <= eyeR) eyeSet.add(j * N + i);
+      }
+    }
+    const out = cells.filter(c => !eyeSet.has(c.j * N + c.i));
+    for (const k of eyeSet) out.push({ i: k % N, j: (k / N) | 0, kind: 'eye' });
+    return out;
   })();
-  // Draws the krill centred on (cx, cy), `height` css px tall.
-  const drawKrill = (g, cx, cy, height, tones, flip, eye = '#14040c') => {
-    const fy = height / KRILL_ROWS, fx = fy * .75, ox = cx - KRILL_COLS * fx / 2, oy = cy - height / 2;
-    const X = i => ox + (flip ? KRILL_COLS - 1 - i : i) * fx;
-    g.fillStyle = tones[0];
-    for (const c of KRILL_CELLS) if (!c.line) g.fillRect(X(c.i) - .2, oy + c.j * fy - .2, fx + .4, fy + .4);
-    g.font = `700 ${(fy * 1.2).toFixed(2)}px ${SPRITE}`;
-    for (const c of KRILL_CELLS) {
-      const x = X(c.i), y = oy + c.j * fy;
-      if (c.line) { g.fillStyle = tones[c.tone]; g.fillText(flip ? (FLIP[c.line] || c.line) : c.line, x, y); continue; }
-      if (c.eye) { g.fillStyle = tones[3]; g.fillRect(x, y, fx, fy); g.fillStyle = eye; g.fillText('@', x, y); continue; }
-      g.fillStyle = tones[1 + Math.round(c.v * 3)];
-      g.fillText(FILL_RAMP[1 + Math.round(c.v * (FILL_RAMP.length - 2))], x, y);
+
+  // Pre-bake krill sprites into crisp 2x offscreen canvases so 30fps dive animation stays fast.
+  const krillCache = new Map();
+  const KRILL_GLYPHS = '.:-=+*#%@';
+  const getKrillSprite = (height, tones, flip, eye) => {
+    const key = `${Math.round(height)}:${tones[3]}:${flip ? 1 : 0}:${eye}`;
+    let sprite = krillCache.get(key);
+    if (sprite) return sprite;
+    const scale = 2, pad = 2, size = Math.ceil(height) + pad * 2;
+    sprite = document.createElement('canvas');
+    sprite.width = size * scale; sprite.height = size * scale;
+    const g = sprite.getContext('2d');
+    g.setTransform(scale, 0, 0, scale, 0, 0);
+    g.textBaseline = 'top'; g.textAlign = 'center';
+    const cell = height / KRILL_N;
+    const X = i => pad + (flip ? KRILL_N - 1 - i : i) * cell;
+    const Y = j => pad + j * cell;
+    g.font = `700 ${(cell * 1.18).toFixed(2)}px ${SPRITE}`;
+
+    // Pass 1: shaded solid cell fills (local tone per cell so the krill stays vibrant & luminous).
+    for (const c of KRILL_DATA) {
+      const x = X(c.i), y = Y(c.j);
+      if (c.kind === 'eye') {
+        g.fillStyle = eye;
+        g.fillRect(x - .25, y - .25, cell + .5, cell + .5);
+      } else if (c.kind === 'stroke') {
+        g.fillStyle = tones[c.tone];
+        g.fillRect(x + cell * .08, y + cell * .08, cell * .84, cell * .84);
+      } else {
+        const bgIdx = c.seam ? 0 : c.edge ? Math.min(1, Math.round(c.v * 2)) : Math.min(4, Math.max(1, Math.round(c.v * 4.2)));
+        g.fillStyle = tones[bgIdx];
+        g.fillRect(x - .2, y - .2, cell + .4, cell + .4);
+      }
     }
+    // Pass 2: ASCII density glyphs shaded on top so it reads as luminous shaded ASCII art.
+    for (const c of KRILL_DATA) {
+      const cx = X(c.i) + cell / 2, y = Y(c.j) - cell * .06;
+      if (c.kind === 'eye') {
+        g.fillStyle = tones[0];
+        g.fillText('@', cx, y);
+      } else if (c.kind === 'stroke') {
+        g.fillStyle = tones[Math.min(5, c.tone + 1)];
+        g.fillText(flip ? (FLIP[c.ch] || c.ch) : c.ch, cx, y);
+      } else {
+        const fgIdx = c.seam ? 1 : c.edge ? Math.min(2, Math.round(c.v * 2.5)) : Math.min(5, Math.max(2, Math.round(c.v * 4.4) + 1));
+        const glyph = KRILL_GLYPHS[Math.min(KRILL_GLYPHS.length - 1, Math.max(0, Math.round(c.v * (KRILL_GLYPHS.length - 1))))];
+        g.fillStyle = tones[fgIdx];
+        g.fillText(glyph, cx, y);
+      }
+    }
+    krillCache.set(key, sprite);
+    return sprite;
+  };
+  // Draws the krill centred on (cx, cy), `height` css px tall.
+  const drawKrill = (g, cx, cy, height, tones, flip, eye = '#0c020a') => {
+    const sprite = getKrillSprite(height, tones, flip, eye);
+    const s = sprite.width / 2;
+    g.drawImage(sprite, Math.round(cx - s / 2), Math.round(cy - s / 2), s, s);
   };
   // The result badge: the same krill in gold, drawn once into its own canvas (2x for crisp glyphs).
   const badge = document.createElement('canvas');
-  badge.width = 240; badge.height = 200; badge.style.width = '120px'; badge.style.height = '100px';
+  badge.width = 248; badge.height = 248; badge.style.width = '124px'; badge.style.height = '124px';
   dive.querySelector('.badge').replaceChildren(badge);
   const drawBadge = () => {
-    const g = badge.getContext('2d'); g.setTransform(2, 0, 0, 2, 0, 0); g.clearRect(0, 0, 120, 100); g.textBaseline = 'top';
-    drawKrill(g, 60, 50, 92, GOLD, false, '#2a1800');
+    krillCache.clear();
+    const g = badge.getContext('2d'); g.setTransform(2, 0, 0, 2, 0, 0); g.clearRect(0, 0, 124, 124);
+    drawKrill(g, 62, 62, 114, GOLD, false, '#1c0d00');
   };
 
   // Fish: body, tail and a fin; small and big.
@@ -467,7 +559,7 @@
           fx.fillText(right ? '~)>' : '<(~', w / 2 + Math.cos(a) * s.rx - 8, chipY + Math.sin(a) * s.ry - 6);
         }
       }
-      drawKrill(fx, mascot.x + 62, mascot.y + 26 + Math.sin(t * 2.4) * 4, 84, PINK, swarm !== null, '#14040c');
+      drawKrill(fx, mascot.x + 62, mascot.y + 24 + Math.sin(t * 2.4) * 4, 100, PINK, swarm !== null, '#0c020a');
     }
     // After landing, the swarm lingers about a second, then spreads outward and fades over 1.5 s.
     if (swarm && (phase === 'landed' || phase === 'counting')) {
