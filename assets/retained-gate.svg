@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" font-family="ui-monospace,Consolas,monospace">
+<rect width="720" height="400" fill="#101510"/>
+<text x="360" y="36" font-size="20" fill="#a9d18e" text-anchor="middle">Attempt first, then help</text>
+<rect x="110" y="60" width="500" height="58" rx="6" fill="#18201a" stroke="#4d6b48"/>
+<text x="360" y="85" font-size="18" fill="#e8efe6" text-anchor="middle">You submit an attempt</text>
+<text x="360" y="106" font-size="14" fill="#9fb09c" text-anchor="middle">asking for the answer does not count</text>
+<text x="360" y="136" font-size="14" fill="#a9d18e" text-anchor="middle">▼</text>
+<rect x="110" y="142" width="500" height="58" rx="6" fill="#18201a" stroke="#4d6b48"/>
+<text x="360" y="167" font-size="18" fill="#e8efe6" text-anchor="middle">SymPy checks the math</text>
+<text x="360" y="188" font-size="14" fill="#9fb09c" text-anchor="middle">the server verdict is final</text>
+<text x="360" y="218" font-size="14" fill="#a9d18e" text-anchor="middle">▼</text>
+<rect x="110" y="224" width="500" height="58" rx="6" fill="#18201a" stroke="#4d6b48"/>
+<text x="360" y="249" font-size="18" fill="#e8efe6" text-anchor="middle">The tutor points at the wrong step</text>
+<text x="360" y="270" font-size="14" fill="#9fb09c" text-anchor="middle">the next move stays yours</text>
+<text x="360" y="388" font-size="14" fill="#9fb09c" text-anchor="middle">The answer key stays locked in code until an attempt is logged.</text>
+</svg>

@@ -1,7 +1,7 @@
 // Desktop-only depth for the six windows: extra blocks per section, shown under each section's paragraph
 // in the grid cards and in the expanded view. Mobile never reads this file.
-// Sources: each project's README and source (canvas-personal, d30mode, pack-studio, rr-scraper, hydrogen-bridge)
-// and github.com/rishabh-mohan, November 2026. Brightspace screenshots use the extension's dev server and
+// Sources: each project's README and source (canvas-personal, retained, LB3_Android, d30mode, pack-studio)
+// and github.com/rishabh-mohan, December 2026. Brightspace screenshots use the extension's dev server and
 // its made-up courses. No Korean Student Simulator art is used anywhere.
 //
 // Block types:
@@ -34,25 +34,15 @@ const sectionImages = {
     3: ['d31-engine-flow.svg', 'Diagram: Pack Studio forms write a pack folder of JSON and images, which the engine runs and the Flutter game shows', 720, 400],
     4: ['d31-studio-tiles.svg', 'Pack Studio facts: six colour presets, a Workshop template, saves as you edit, packs checked by the real engine', 720, 400]
   },
-  'rr-scraper': {
-    1: ['rr-scraper-walkthrough.svg', 'Walkthrough in six steps: run node chapter-scraper.js, enter a title or story link, pick a result, choose TXT, PDF or EPUB, choose chapters per file, then read the file in downloads', 720, 560],
-    2: ['rr-scraper-chapters.svg', 'Diagram: 109 chapter web pages become one EPUB, or five PDFs of 25 chapters', 720, 400],
-    3: ['rr-scraper-pipeline.svg', 'Diagram: search with Cheerio, read chapters with Playwright, write TXT, PDF or EPUB, save through a temporary .part file', 720, 400],
-    4: ['rr-scraper-retry.svg', 'Terminal: a chapter fails three times, its file is left unwritten, and a rerun skips the finished files and retries it', 650, 404]
+  'Retained': {
+    2: ['retained-gate.svg', 'Diagram: submit an attempt, SymPy checks it, the tutor points at the wrong step', 720, 400]
   },
-  'Gemini Bridge': {
-    1: ['gemini-bridge-launch.svg', 'Terminal: hydrogen-manual starting the bridge and OpenCode, and -BridgeOnly printing the base URL', 760, 224],
-    2: ['gemini-bridge-gap.svg', 'Diagram: Gemini Enterprise works in the browser, OpenCode expects an OpenAI-style API, and Gemini Bridge connects them locally', 720, 400],
-    3: ['gemini-bridge-log.svg', 'Bridge log: sign-in, model discovery, requests with effort levels, an upload, a hand-off and a request cancelled after a disconnect', 760, 260],
-    4: ['gemini-bridge-reliability.svg', 'Reliability facts: one browser call at a time, 600 and 1,200 second timeouts, 30 tests in CI without an account, sign-in only on a real 401', 720, 400]
-  },
+  'LB3 Android Port': {},
   // Each section of this window is a project, so it shows that project's picture.
   'Currently Working On': {
-    1: ['d31-gameplay.webp', 'd31 gameplay showing the schedule and activity choices', 466, 960],
-    2: ['rr-scraper-demo-still.svg', 'Terminal replay of a Royal Road story export', 650, 520],
-    3: ['gemini-bridge-diagram.svg', 'OpenCode sends coding requests through a local Gemini Bridge to a signed-in Gemini Enterprise browser session', 720, 400],
-    4: ['brightspace-list.webp', 'Dashboard List View with assignments grouped by day and checkboxes, shown with sample courses', 1200, 750],
-    5: ['pack-studio-editor.webp', 'Pack Studio: edit locations, traits, characters, books and items', 1080, 2288]
+    1: ['retained-home.png', 'Retained landing page', 1200, 750],
+    2: ['lb3-pipeline.svg', 'Diagram: x86 game binaries recompiled to C and built for ARM64 Android', 720, 400],
+    3: ['lnreader-glossary.svg', 'Diagram of the LNReader per-novel glossary', 720, 400]
   }
 };
 
@@ -182,112 +172,69 @@ const desktopBlocks = {
     ]
   ],
 
-  'rr-scraper': [
+  'Retained': [
     // Intro
     [
-      ['stats', [['3', 'formats: TXT, PDF, EPUB'], ['3', 'retries per chapter'], ['0', 'manual installs after Node.js']]],
-      ['tags', ['Node.js 22', 'Playwright', 'Cheerio', 'PDFKit', 'JSZip', 'Windows', 'macOS']]
-    ],
-    // Demo: a walkthrough of using the tool.
-    [
-      ['h', 'Walkthrough'],
-      ['steps', [
-        ['Set up.', 'Install Node.js 22 or newer, download the repository, and open a terminal in its folder.'],
-        ['Run it.', 'node chapter-scraper.js. The first run installs the dependencies and Chromium, which can take a few minutes.'],
-        ['Find the story.', 'Type a title, or paste the story’s main Royal Road page (not a chapter page).'],
-        ['Pick a result.', 'A search lists the top matches with chapter counts and ratings. Press Enter for the first.'],
-        ['Choose a format.', 'TXT, PDF or EPUB. Press Enter for PDF.'],
-        ['Group chapters.', 'Press Enter for one file with every chapter, or type a number such as 25.'],
-        ['Read.', 'The files are saved in downloads/Title (fiction ID)/, and the folder opens when it’s done.'],
-        ['Rerun if needed.', 'Run it again with the same answers to retry anything that failed. Finished files are skipped.']
-      ]],
-      ['code', 'downloads/\n  Mother of Learning (21220)/\n    Mother of Learning.epub        chapters 1-109\n\n  or, with 25 chapters per file:\n    Mother of Learning 001-025.pdf\n    Mother of Learning 026-050.pdf\n    ...', 'Where exports go'],
-      ['p', 'The fiction ID in the folder name keeps two books with the same title apart.']
-    ],
-    // Inspiration
-    [
-      ['p', 'Royal Road serials run to hundreds of chapters, each on its own web page. Reading one offline, or on an e-reader, means collecting every chapter into a single file.'],
-      ['h', 'What made it harder than it looks'],
-      ['list', [
-        'A long serial means hundreds of page loads, and any one of them can time out or come back empty.',
-        'A book saved with a missing chapter is worse than no book, so partial output can’t be allowed.',
-        'Two stories can share a title, and Windows rejects some filenames outright.'
-      ]]
-    ],
-    // Implementation
-    [
-      ['code', '// Write to "<file>.part" then rename, so an interrupted run never leaves a\n// half-written file that the resume check would mistake for a finished one.\nasync function writeAtomic(format, chapters, meta, filePath) {\n  const tmp = `${filePath}.part`;\n  try {\n    await format.write(chapters, meta, tmp);\n    fs.renameSync(tmp, filePath);\n  } catch (err) {\n    fs.rmSync(tmp, { force: true });\n    throw err;\n  }\n}', 'src/writers/index.js: the shared atomic write'],
-      ['list', [
-        'Search and metadata are parsed with Cheerio. Chapters are read with headless Chromium through Playwright.',
-        'Images and fonts are blocked to save bandwidth, so each chapter loads only what the text needs.',
-        'Writers for TXT, PDF and EPUB share one atomic-write path through temporary .part files.',
-        'The launcher installs pinned dependencies and Chromium on first run.'
-      ]]
-    ],
-    // Impact
-    [
-      ['h', 'Built to survive interruptions'],
-      ['steps', [
-        ['Retry.', 'A chapter that fails, or comes back empty, is retried three times.'],
-        ['Hold the file.', 'If a chapter still fails, its whole group is left unwritten instead of saved with a gap.'],
-        ['Rerun.', 'Finished files are skipped by name, so running it again only fetches what’s missing.'],
-        ['Report.', 'Any failed export gives a nonzero exit status.']
-      ]],
-      ['p', 'Exports keep the text only. Images, tables and original styling aren’t preserved, and existing exports aren’t refreshed when chapters are added.']
-    ],
-    // Check It Out
-    [
-      ['code', 'node chapter-scraper.js           # interactive\nnode chapter-scraper.js --setup   # install only\nnode chapter-scraper.js --show-browser', 'Run it']
-    ]
-  ],
-
-  'Gemini Bridge': [
-    // Intro
-    [
-      ['stats', [['30', 'tests, run in CI without an account'], ['10+', 'models, discovered at startup'], ['1', 'command to launch']]],
-      ['list', [
-        'Gemini 4, 3.x Flash and Pro models, plus Claude Opus and Sonnet, whichever the organisation offers.',
-        'Low, medium and high effort as OpenCode variants.',
-        'Tool use (read, edit, run commands) emulated through the chat.',
-        'Image and PDF attachments.'
-      ]],
-      ['tags', ['Python', 'Playwright', 'FastAPI', 'OpenAI-compatible API', 'OpenCode']]
+      ['stats', [['5', 'mastery levels per topic'], ['1 · 3 · 7', 'days between reviews'], ['$0', 'to start']]],
+      ['tags', ['Python', 'FastAPI', 'SymPy', 'Web app']]
     ],
     // Demo
     [
-      ['code', 'hydrogen-manual                         # OpenCode in this folder\nhydrogen-manual C:\\path\\to\\project      # or another one\nhydrogen-manual -Model claude-opus-5-5  # start on another model\nhydrogen-manual -BridgeOnly             # just the server', 'Launch'],
-      ['p', 'The first run opens a browser window. You sign in normally (SSO, two-factor) and it closes itself. After that the bridge runs headless until the session expires.'],
-      ['p', 'With -BridgeOnly, any OpenAI-compatible client can use http://127.0.0.1:8766/v1.']
+      ['steps', [
+        ['Add your course.', 'Upload the syllabus, lecture notes and slides.'],
+        ['Get a plan.', 'Retained pulls out topics, the exam calendar and practice questions.'],
+        ['Attempt.', 'Work a problem before any help with its answer.'],
+        ['Fix it.', 'The tutor names what is wrong and hands the next step back.']
+      ]]
     ],
     // Inspiration
-    [
-      ['p', 'Purdue gives students Gemini Enterprise in the browser, including strong coding models, but terminal coding agents expect an OpenAI-style API. The bridge connects the two using the access and sign-in students already have.']
-    ],
+    [],
     // Implementation
     [
-      ['h', 'One request, end to end'],
-      ['steps', [
-        ['Receive.', 'OpenCode sends a normal OpenAI chat request to the local server.'],
-        ['Flatten.', 'render() turns the messages, tool results and attachments into one prompt plus files to upload.'],
-        ['Send.', 'A signed-in Chromium page calls the web app’s own streaming endpoint.'],
-        ['Read.', 'extract() keeps the answer text, skips “thought” parts, and follows hand-offs to the app’s built-in sub-agents.'],
-        ['Return.', 'split_calls() parses tool blocks with a real JSON decoder and sends them back as OpenAI tool_calls.']
-      ]],
-      ['code', 'bridge.py           489 lines  server, prompt rendering, parsing\ntransport.py        150 lines  browser calls, errors, sign-in recovery\nrequest_runtime.py   97 lines  cancellation and streaming\ntest_*.py           349 lines  run without a Google account', 'Files']
+      ['list', [
+        'The model cannot unlock an answer key. Python does, and only after an attempt is logged.',
+        'Mastery is recomputed from an append-only evidence log, so the model cannot write a level directly.',
+        'Courses and learning records are plain Markdown files tracked in Git.'
+      ]]
     ],
     // Impact
     [
-      ['h', 'Reliability'],
+      ['list', ['Starting mid-semester works: pick the unit you are on.', 'Photo checks for handwritten work.', 'Flashcards and practice are unlimited on every plan.']]
+    ],
+    // Check It Out
+    []
+  ],
+
+  'LB3 Android Port': [
+    // Intro
+    [
+      ['stats', [['104,291', 'functions lifted to C'], ['353', 'C11 files'], ['0', 'unhandled opcodes']]],
+      ['tags', ['Python', 'C', 'C++', 'Android NDK', 'Vulkan', 'MIT']]
+    ],
+    // Demo
+    [
+      ['code', 'pip install capstone pefile\npython recomp32/run_lift.py --bins game_bins --out generated\ncd android\n./gradlew assemblePerfDebug', 'Build from your own copy']
+    ],
+    // Inspiration
+    [
+      ['p', 'Credit to Toby for pioneering this approach in LBM_Android. No game executables or assets are included.']
+    ],
+    // Implementation
+    [
       ['list', [
-        'Browser calls run one at a time, so a sign-in can never interrupt another request.',
-        'Disconnecting cancels queued work, stops retries and aborts the active fetch.',
-        'Timeouts per fetch (600 s) and per request (1,200 s), with keepalives while streaming.',
-        'Errors carry a type, a retryable hint and the upstream status. Only a real 401 triggers sign-in.'
+        'recomp32: x86-32 static recompiler built on Capstone and pefile.',
+        'vm: guest memory, PE loader, indirect calls and ARM64 NEON overrides.',
+        'win32: files, threads, audio and input replacements.',
+        'gfx: Direct3D 9 calls bridged to dxvk-native over Vulkan.'
       ]]
+    ],
+    // Impact
+    [
+      ['list', ['Touch gamepad that hides when a controller connects.', 'Bundled Mesa Turnip driver option for Adreno GPUs.', 'Tests cover x86 instruction behaviour and ARM64 cross-compiles.']]
     ],
     // Check It Out
     [
-      ['p', 'Unofficial: it drives the web app the way a browser does, so it can break when the site changes. Other organisations can point it at their own setup with five environment variables.']
+      ['p', 'Unofficial and not affiliated with the game’s publisher or developer.']
     ]
   ],
 
@@ -297,25 +244,23 @@ const desktopBlocks = {
       ['stats', [['5', 'desktop themes'], ['6', 'swappable windows'], ['1', 'Krillion-style mobile dive']]],
       ['list', ['Forest, Space, Mountains, Postmodern and Snowdrift scenery, each drawn as shaded ASCII on one canvas.', 'Mobile opens with a “Name a CS Student” dive, inspired by krillion.io with the creator’s permission.', 'Next: more demos.']]
     ],
-    // d31
+    // Retained
     [
-      ['list', ['Working: day loop, events, run setup, exam day, saves and a developer panel.', 'Next: audio, sudden missions and the rest of the event dispatcher.']]
+      ['list', ['Live: course setup from your files, attempt-first tutoring, math checking and spaced review.', 'My role: co-founder.']]
     ],
-    // rr-scraper
+    // LB3 Port
     [
-      ['list', ['Working: search, three formats, chapter grouping and safe reruns.', 'Known limit: existing exports aren’t refreshed when a story adds chapters.']]
+      ['list', ['Public repository with the recompiler, runtime and Android project.', 'Bring your own copy of the game.']]
     ],
-    // Gemini Bridge
+    // LNReader
     [
-      ['list', ['Working: model discovery, tool use, attachments, cancellation and CI tests.', 'Known limit: Google doesn’t report token usage, so counts are estimates.']]
+      ['list', ['Merged: tap the Browse tab again to open Global Search (#2388).', 'In review: a per-novel glossary for fixing translated names and terms (#2389).']]
     ],
-    // Brightspace Wrapper
+    // Reading
+    [],
+    // Brightspace
     [
       ['list', ['Working: dashboard, courses, grades, calendar, Gradescope and Ed.', 'Next: Ed scores, once it’s confirmed where Ed stores them.']]
-    ],
-    // Pack Studio
-    [
-      ['list', ['Working: forms for every content type, an event builder and colour schemes.', 'Released under the MIT License.']]
     ]
   ]
 };
@@ -327,7 +272,7 @@ if (typeof mobileBackground !== 'undefined') {
     bg.skills.flatMap(group => [['h', group.name], ['p', group.description], ['tags', group.tools]]),
     bg.experience.flatMap(job => [['h', job.role + ' · ' + job.org + ' · ' + job.dates], ['list', job.bullets]]),
     [['list', bg.education.map(entry => entry.school + ': ' + entry.qualification + ' (' + entry.note + ')')]],
-    [['stats', [['4', 'featured projects in this grid'], ['8', 'public repositories']]]],
+    [['stats', [['4', 'featured projects in this grid']]]],
     [['stats', [['200+', 'students tutored'], ['Pre-K', 'to trigonometry']]]],
     []
   ];

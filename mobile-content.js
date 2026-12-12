@@ -1,5 +1,5 @@
-// Mobile copy checked against public repository READMEs and local project READMEs, November 2026.
-// Public sources: github.com/rishabh-mohan/{brightspace-canvas-wrapper,d31,pack-studio,rr-scraper,hydrogen-bridge,purdue-registration-planner}.
+// Mobile copy checked against public repository READMEs and local project READMEs, December 2026.
+// Public sources: github.com/rishabh-mohan/{brightspace-canvas-wrapper,d31,pack-studio,LB3_Android,rr-scraper,hydrogen-bridge,purdue-registration-planner}.
 // Additional local sources: canvas-personal, purdue/purdue-course-request-planner.
 // Shared introductions live in projects.js; these are mobile-only supporting details.
 // Order highlights by everyday usefulness, not implementation effort or release history.
@@ -20,25 +20,30 @@ const mobileProjectDetails = {
       'Make your own campaigns with Pack Studio: edit characters, places, items and story choices through Android forms.'
     ]
   },
-  'rr-scraper': {
-    stack: ['Node.js', 'Playwright', 'Cheerio', 'PDFKit', 'JSZip'],
+  'Retained': {
+    stack: ['Python', 'FastAPI', 'SymPy'],
     highlights: [
-      'Find a story by title or paste its link, then save it as TXT, PDF or EPUB for offline reading.',
-      'Download the whole story as one book or split it into smaller chapter groups.',
-      'Rerun an interrupted download to retry missing exports while keeping completed files.'
+      'Upload a syllabus and course files to get topics, exam dates and practice questions.',
+      'Answers stay locked until you attempt the problem, and a math engine grades the work.',
+      'Spaced reviews bring topics back 1, 3 and 7 days later.'
     ]
   },
-  'Gemini Bridge': {
-    stack: ['Python', 'Playwright', 'OpenCode', 'OpenAI-compatible API'],
+  'LB3 Android Port': {
+    stack: ['C', 'Python', 'Android NDK', 'Vulkan'],
     highlights: [
-      'Ask a coding agent to read, explain and edit project files directly from OpenCode.',
-      'Choose among the models the organization’s Gemini Enterprise account offers, discovered at startup.',
-      'Include screenshots or PDFs when a task needs more context than text alone.'
+      'Recompiles your own PC copy of the game into a native ARM64 app.',
+      'Works with gamepads or on-screen touch controls.',
+      'Loads loose-file mods without unpacking the game archives.'
     ]
   }
 };
 
 const mobileAdditionalProjects = [
+  {
+    name: 'LNReader contributions',
+    description: 'Changes to an open-source Android light novel reader: a merged Global Search shortcut and a per-novel glossary in review.',
+    links: [['Pull requests', 'https://github.com/lnreader/lnreader/pulls?q=author%3Arishabh-mohan']]
+  },
   {
     name: 'Purdue Course Request Planner',
     description: 'A Chrome extension prototype that helps Purdue students compare course requests before submitting them. It previews a weekly timetable beside UniTime and flags overlapping meetings; final assigned schedules may differ.',
@@ -48,8 +53,14 @@ const mobileAdditionalProjects = [
 
 // Background facts from the resume and applicant profile; no inferred proficiency ratings.
 const mobileBackground = {
-  intro: 'I’m Rishabh, a computer science student at Purdue. I build tools for everyday tasks, from keeping up with coursework to reading offline. My experience also includes testing payment software and helping students learn math.',
+  intro: 'I’m Rishabh, a computer science student at Purdue. I build tools for everyday tasks, from keeping up with coursework to studying for exams. I co-founded Retained, an AI tutor. My experience also includes testing payment software and helping students learn math.',
   experience: [
+    {
+      role: 'Co-founder', org: 'Retained', dates: '2026 – present',
+      bullets: [
+        'Co-building an AI tutor that makes students attempt a problem before it helps, live at retained.space.'
+      ]
+    },
     {
       role: 'Technical Systems Analyst Intern', org: 'Ayris Global', dates: 'May 2024 – July 2026 (part-time; full-time summers)',
       bullets: [
