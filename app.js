@@ -82,6 +82,8 @@ function imageFigure([file, alt, width, height], lazy) {
 const sectionImageFor = (project, section) => (typeof sectionImages !== 'undefined' && sectionImages[project.name]?.[section]) || null;
 
 function projectVisual(project, section, lazy = false) {
+  // The Reading section is just the book list.
+  if (section === 4 && project.reading) return document.createDocumentFragment();
   if (section === 1 && project.embed) return embedFrame(project, lazy);
   const own = sectionImageFor(project, section);
   if (own) return imageFigure(own, lazy);

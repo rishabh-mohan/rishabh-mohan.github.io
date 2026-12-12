@@ -1,4 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
-  <rect width="32" height="32" rx="7" fill="#18201a"/>
-  <text x="16" y="21" font-family="ui-monospace,Consolas,monospace" font-size="13" font-weight="700" fill="#a9d18e" text-anchor="middle">C11</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" rx="14" fill="#1d2b4a"/>
+  <path d="M20 18h24c8 0 13 8 14 19 1 8-2 12-6 12-5 0-7-7-12-7H24c-5 0-7 7-12 7-4 0-7-4-6-12 1-11 6-19 14-19z" fill="#f5c542"/>
+  <path d="M17 26h5v4h4v5h-4v4h-5v-4h-4v-5h4z" fill="#1d2b4a"/>
+  <circle cx="45" cy="28" r="3.5" fill="#1d2b4a"/>
+  <circle cx="45" cy="38" r="3.5" fill="#1d2b4a"/>
 </svg>

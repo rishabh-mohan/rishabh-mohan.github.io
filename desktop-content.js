@@ -52,13 +52,20 @@ const desktopBlocks = {
   'Brightspace Canvas Wrapper': [
     // Intro
     [
-      ['stats', [['3', 'sites in one view: Brightspace, Gradescope, Ed'], ['0', 'data sent anywhere else'], ['Any', 'school on *.brightspace.com']]],
+      ['stats', [['3', 'sites in one view: Brightspace, Gradescope, Ed'], ['0', 'data sent anywhere else'], ['~20', 'users']]],
       ['h', 'What it replaces'],
       ['list', [
         'Course cards with your own nicknames and colours, plus a day-by-day List View you can tick off.',
         'A To Do sidebar (overdue first), Recent Feedback, and a Recent Activity feed of new grades and announcements.',
         'Modules, assignments, quizzes, discussions, grades and a calendar, all laid out the way Canvas does it.',
         'Every other Brightspace page still opens inside the wrapper, with the course menu beside it.'
+      ]],
+      ['h', 'New in 1.7.0'],
+      ['list', [
+        'What’s New since you last checked each course, and optional reminders.',
+        'Download a whole course as a .zip, or export the calendar as .ics.',
+        '“What do I need?” grade targets and semester GPA.',
+        'Reorder modules, with better layouts on phones.'
       ]],
       ['tags', ['JavaScript', 'WebExtension', 'Firefox 140+', 'Chrome / Edge 121+', 'MIT']]
     ],

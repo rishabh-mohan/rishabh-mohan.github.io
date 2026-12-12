@@ -71,7 +71,8 @@ const posts = [];
   const builds = resume[3].replace(/\.$/, '').split(/, (?:and )?/)
     .filter(item => !featured.has(item.replace(/ \(.*\)$/, ''))).map(item => {
     const [, name, what] = /^(.+?) \((.+)\)$/.exec(item) || [, item, ''];
-    return el('li', {}, el('span', { className: 'role', textContent: name }), what ? el('span', { className: 'org', textContent: ` ${what}` }) : '');
+    return el('li', {}, el('span', { className: 'role', textContent: name }), what ? el('span', { className: 'org', textContent: ` ${what}` }) : '',
+      mobileBuildLinks[name] ? links([['GitHub', mobileBuildLinks[name]]]) : '');
   });
   builds.push(...mobileAdditionalProjects.map(project => el('li', {},
     el('p', { className: 'role', textContent: project.name }),

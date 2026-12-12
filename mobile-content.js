@@ -9,7 +9,8 @@ const mobileProjectDetails = {
     highlights: [
       'See what is due next, open course materials and check grades from one dashboard.',
       'Bring Gradescope and Ed Discussion assignments into the same task lists and calendar, without duplicate reminders.',
-      'Try what-if scores to see how upcoming assignments could affect a course grade.'
+      'Try what-if scores to see how upcoming assignments could affect a course grade.',
+      'Used by about 20 people. Version 1.7.0 adds course .zip downloads, calendar export and optional reminders.'
     ]
   },
   'd31 + Pack Studio': {
@@ -36,6 +37,12 @@ const mobileProjectDetails = {
       'Loads loose-file mods without unpacking the game archives.'
     ]
   }
+};
+
+// Repository links for the one-line "Also built" entries taken from the resume text.
+const mobileBuildLinks = {
+  'rr-scraper': 'https://github.com/rishabh-mohan/rr-scraper',
+  'Gemini Bridge': 'https://github.com/rishabh-mohan/hydrogen-bridge'
 };
 
 const mobileAdditionalProjects = [
