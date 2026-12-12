@@ -310,6 +310,10 @@ html.krill-view, html.krill-view body { height: auto; overflow: visible; }
 html.krill-view #forest { display: none; }
 .krill-link { display: inline-block; line-height: 0; vertical-align: -6px; }
 .krill-link svg { width: 24px; height: 22px; fill: currentColor; shape-rendering: crispEdges; }
+.ring { display: inline-flex; align-items: center; gap: .45em; white-space: nowrap; vertical-align: middle; }
+.ring a { text-decoration: none; }
+.ring-home { line-height: 0; }
+.ring svg { width: 19px; height: 18px; fill: currentColor; }
 .return-grid { display: none; }
 @media (min-width: 900px) and (min-height: 640px) and (min-aspect-ratio: 5/4) {
   html.krill-view .return-grid { display: inline; }
