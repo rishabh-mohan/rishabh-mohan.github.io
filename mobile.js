@@ -49,6 +49,11 @@ const posts = [];
     return card;
   }));
 
+  root.querySelector('.now-list').append(...mobileNow.map(([name, text, label, href]) => el('li', {},
+    el('h4', { className: 'role', textContent: name }),
+    el('p', { className: 'body', textContent: text }),
+    links([[label, href]]))));
+
   // Resume, from the Resume window's sections: 0 Skills, 1 Experience, 2 Academics, 3 Projects, 4 Tutoring.
   const resume = projects.find(project => project.name === 'Resume').detail;
   const block = (title, ...kids) => el('div', { className: 'block' }, el('h3', { textContent: title }), ...kids);
@@ -104,7 +109,7 @@ const posts = [];
     const watcher = new IntersectionObserver(entries => entries.forEach(entry => {
       if (entry.isIntersecting) { entry.target.classList.add('seen'); watcher.unobserve(entry.target); }
     }), { rootMargin: '0px 0px -10% 0px' });
-    root.querySelectorAll('.sec-head, .project, .resume .block, .post, .empty, .zone, .floor').forEach(node => {
+    root.querySelectorAll('.sec-head, .project, .now, .resume .block, .post, .empty, .zone, .floor').forEach(node => {
       node.classList.add('reveal'); watcher.observe(node);
     });
   }

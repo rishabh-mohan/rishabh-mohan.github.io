@@ -308,8 +308,9 @@ html.dragging, html.dragging * { cursor: grabbing !important; user-select: none;
 /* Krill view (?view=krillion): the mobile page on a desktop-sized screen. */
 html.krill-view, html.krill-view body { height: auto; overflow: visible; }
 html.krill-view #forest { display: none; }
-.krill-link { display: inline-block; line-height: 0; vertical-align: -6px; }
+.krill-link, .beeline-link { display: inline-block; line-height: 0; vertical-align: -6px; }
 .krill-link svg { width: 24px; height: 22px; fill: currentColor; shape-rendering: crispEdges; }
+.beeline-link svg { width: 26px; height: 20px; fill: currentColor; shape-rendering: crispEdges; }
 .ring { display: inline-flex; align-items: center; gap: .45em; white-space: nowrap; vertical-align: middle; }
 .ring a { text-decoration: none; }
 .ring-home { line-height: 0; }

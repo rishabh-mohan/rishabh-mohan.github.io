@@ -18,9 +18,9 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="assets/fonts/ibm-plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=ring1">
+  <link rel="stylesheet" href="styles.css?v=dec28b">
   <!-- The small-screen condition lives on the link, so ?view=krillion can switch the mobile page on at any size. -->
-  <link rel="stylesheet" href="mobile.css?v=krill1" id="mobile-css" media="(max-width: 899px), (max-height: 639px), (max-aspect-ratio: 5/4)">
+  <link rel="stylesheet" href="mobile.css?v=dec28" id="mobile-css" media="(max-width: 899px), (max-height: 639px), (max-aspect-ratio: 5/4)">
   <script>if (/[?&]view=krillion\b/.test(location.search)) { document.documentElement.classList.add('krill-view'); document.getElementById('mobile-css').media = 'all'; }</script>
   <!-- If the opening is about to play, hold the page at the top from the first frame, before dive.js loads. dive.js releases it. -->
   <script>(() => {
@@ -31,16 +31,16 @@
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches || /^#cam=/.test(location.hash);
     if (!still && (html.classList.contains('krill-view') || (small && !seen))) { html.classList.add('dive-lock'); scrollTo(0, 0); }
   })();</script>
-  <script defer src="projects.js?v=dec12b"></script>
-  <script defer src="mobile-content.js?v=dec12b"></script>
-  <script defer src="mobile.js?v=dec12b"></script>
+  <script defer src="projects.js?v=dec28"></script>
+  <script defer src="mobile-content.js?v=dec28"></script>
+  <script defer src="mobile.js?v=dec28"></script>
   <script defer src="dive.js?v=dprcap1"></script>
   <script defer src="corner-art.js"></script>
   <script defer src="postmodern-eye.js"></script>
   <script defer src="postmodern-ships.js"></script>
   <script defer src="theme-icon.js"></script>
-  <script defer src="desktop-content.js?v=dec12b"></script>
-  <script defer src="app.js?v=dec12b"></script>
+  <script defer src="desktop-content.js?v=dec28"></script>
+  <script defer src="app.js?v=dec28"></script>
 </head>
 <body>
   <canvas id="forest" aria-hidden="true"></canvas>
@@ -49,7 +49,7 @@
       <h1>Hi, I’m <span class="name">Rishabh<span class="scarf" aria-hidden="true"></span></span></h1>
       <div class="header-details">
         <p class="school">Purdue CS · B.S. May ’29</p>
-        <nav aria-label="Social links"><span class="ring"><a href="https://ring.purduehackers.com/previous" referrerpolicy="origin" title="Previous site in the webring" aria-label="Previous site in the Purdue Hackers webring">‹</a><a class="ring-home" href="https://ring.purduehackers.com/" referrerpolicy="origin" title="Purdue Hackers webring" aria-label="Purdue Hackers webring"><svg viewBox="0 0 172 166" aria-hidden="true" focusable="false"><path d="M57.333 166H0V110.667H57.333V166ZM114.667 55.333H172V166H114.667V110.667H57.333V0H114.667V55.333Z"/></svg></a><a href="https://ring.purduehackers.com/next" referrerpolicy="origin" title="Next site in the webring" aria-label="Next site in the Purdue Hackers webring">›</a></span><span aria-hidden="true"> · </span><a class="krill-link" href="?view=krillion" title="View the Krillion page" aria-label="Krillion page"><svg viewBox="0 0 12 11" aria-hidden="true" focusable="false"><path d="M6 0h1v1H6zM11 0h1v1h-1zM7 1h1v1H7zM10 1h1v1h-1zM3 2h6v1H3zM10 2h1v1h-1zM2 3h3v1H2zM8 3h1v1H8zM10 3h1v1h-1zM1 4h2v1H1zM8 4h3v1H8zM0 5h2v1H0zM8 5h1v1H8zM0 6h2v1H0zM7 6h1v1H7zM0 7h2v1H0zM6 7h1v1H6zM1 8h2v1H1zM5 8h4v1H5zM2 9h6v1H2zM9 9h1v1H9zM4 10h2v1H4z"/></svg></a><span aria-hidden="true"> · </span><a href="https://github.com/rishabh-mohan">GitHub</a><span aria-hidden="true"> · </span><a href="https://www.linkedin.com/in/mohan-rishabh">LinkedIn</a><span aria-hidden="true"> · </span><a href="assets/Rishabh-Mohan-Resume.pdf">Resume</a></nav>
+        <nav aria-label="Social links"><span class="ring"><a href="https://ring.purduehackers.com/previous" referrerpolicy="origin" title="Previous site in the webring" aria-label="Previous site in the Purdue Hackers webring">‹</a><a class="ring-home" href="https://ring.purduehackers.com/" referrerpolicy="origin" title="Purdue Hackers webring" aria-label="Purdue Hackers webring"><svg viewBox="0 0 172 166" aria-hidden="true" focusable="false"><path d="M57.333 166H0V110.667H57.333V166ZM114.667 55.333H172V166H114.667V110.667H57.333V0H114.667V55.333Z"/></svg></a><a href="https://ring.purduehackers.com/next" referrerpolicy="origin" title="Next site in the webring" aria-label="Next site in the Purdue Hackers webring">›</a></span><span aria-hidden="true"> · </span><a class="krill-link" href="?view=krillion" title="View the Krillion page" aria-label="Krillion page"><svg viewBox="0 0 12 11" aria-hidden="true" focusable="false"><path d="M6 0h1v1H6zM11 0h1v1h-1zM7 1h1v1H7zM10 1h1v1h-1zM3 2h6v1H3zM10 2h1v1h-1zM2 3h3v1H2zM8 3h1v1H8zM10 3h1v1h-1zM1 4h2v1H1zM8 4h3v1H8zM0 5h2v1H0zM8 5h1v1H8zM0 6h2v1H0zM7 6h1v1H7zM0 7h2v1H0zM6 7h1v1H6zM1 8h2v1H1zM5 8h4v1H5zM2 9h6v1H2zM9 9h1v1H9zM4 10h2v1H4z"/></svg></a><span aria-hidden="true"> · </span><a class="beeline-link" href="https://rishabh-mohan.github.io/beeline/" title="Beeline: visual feedback for coding agents" aria-label="Beeline"><svg viewBox="0 0 13 10" aria-hidden="true" focusable="false"><path d="M2 0h2v1h-2zM6 0h2v1h-2zM11 0h1v1h-1zM1 1h1v1h-1zM4 1h2v1h-2zM8 1h1v1h-1zM10 1h1v1h-1zM1 2h1v1h-1zM5 2h1v1h-1zM8 2h1v1h-1zM10 2h1v1h-1zM2 3h1v1h-1zM5 3h1v1h-1zM7 3h1v1h-1zM3 4h4v1h-4zM8 4h3v1h-3zM1 5h2v1h-2zM4 5h2v1h-2zM7 5h5v1h-5zM0 6h3v1h-3zM4 6h2v1h-2zM7 6h3v1h-3zM11 6h1v1h-1zM0 7h3v1h-3zM4 7h2v1h-2zM7 7h5v1h-5zM1 8h2v1h-2zM4 8h2v1h-2zM7 8h5v1h-5zM2 9h1v1h-1zM4 9h2v1h-2zM7 9h3v1h-3z"/></svg></a><span aria-hidden="true"> · </span><a href="https://github.com/rishabh-mohan">GitHub</a><span aria-hidden="true"> · </span><a href="https://www.linkedin.com/in/mohan-rishabh">LinkedIn</a><span aria-hidden="true"> · </span><a href="assets/Rishabh-Mohan-Resume.pdf">Resume</a></nav>
       </div>
     </header>
     <main id="main">
@@ -99,7 +99,7 @@
       </div>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="dive-menu" aria-label="Menu"><i></i><i></i><i></i></button>
       <nav class="menu" id="dive-menu" aria-label="Sections" hidden>
-        <a href="#m-projects">Top projects</a><a href="#m-resume">Resume</a>
+        <a href="#m-projects">Top projects</a><a href="#m-now">Currently working on</a><a href="#m-resume">Resume</a><a href="https://rishabh-mohan.github.io/beeline/">Beeline ↗</a>
         <button class="replay" type="button">↻ Dive again</button>
       </nav>
       <h1 id="dive-title" class="visually-hidden">Name a CS Student: Rishabh Mohan, the Krillion.</h1>
@@ -134,6 +134,10 @@
         <p class="sec-hint">▼ the four I’d bring up first ▼</p>
       </header>
       <div class="project-list"></div>
+      <div class="now" id="m-now">
+        <h3>Currently working on</h3>
+        <ul class="plain now-list"></ul>
+      </div>
     </section>
 
     <p class="zone" aria-hidden="true"><b>1,000m</b> the midnight zone</p>
@@ -168,6 +172,7 @@
       <nav class="contact-links" aria-label="Contact and more information">
         <a href="https://www.linkedin.com/in/mohan-rishabh"><span>Connect on LinkedIn</span><small>Start a conversation</small></a>
         <a href="assets/Rishabh-Mohan-Resume.pdf"><span>Read my resume</span><small>Experience and education · PDF</small></a>
+        <a href="https://rishabh-mohan.github.io/beeline/"><span>Try Beeline</span><small>Pin notes on a page for your coding agent</small></a>
         <a href="https://github.com/rishabh-mohan"><span>Explore GitHub</span><small>Source code and setup guides</small></a>
       </nav>
       <a class="surface" href="#dive-title">▲ back to the surface</a>

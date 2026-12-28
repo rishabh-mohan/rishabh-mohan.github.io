@@ -1,6 +1,6 @@
 // Desktop-only depth for the six windows: extra blocks per section, shown under each section's paragraph
 // in the grid cards and in the expanded view. Mobile never reads this file.
-// Sources: each project's README and source (canvas-personal, retained, LB3_Android, d30mode, pack-studio)
+// Sources: each project's README and source (canvas-personal, beeline, LB3_Android, d30mode, pack-studio)
 // and github.com/rishabh-mohan, December 2026. Brightspace screenshots use the extension's dev server and
 // its made-up courses. No Korean Student Simulator art is used anywhere.
 //
@@ -34,13 +34,13 @@ const sectionImages = {
     3: ['d31-engine-flow.svg', 'Diagram: Pack Studio forms write a pack folder of JSON and images, which the engine runs and the Flutter game shows', 720, 400],
     4: ['d31-studio-tiles.svg', 'Pack Studio facts: six colour presets, a Workshop template, saves as you edit, packs checked by the real engine', 720, 400]
   },
-  'Retained': {
-    2: ['retained-gate.svg', 'Diagram: submit an attempt, SymPy checks it, the tutor points at the wrong step', 720, 400]
+  'Beeline': {
+    1: ['beeline-review.webp', 'Beeline demo: the changed headline with its pin marked done and an Approve button', 1140, 811]
   },
   'LB3 Android Port': {},
   // Each section of this window is a project, so it shows that project's picture.
   'Currently Working On': {
-    1: ['retained-home.png', 'Retained landing page', 1200, 750],
+    1: ['beeline-pin.webp', 'Beeline demo: a note pinned to a headline on a sample website', 1140, 811],
     2: ['lb3-pipeline.svg', 'Diagram: x86 game binaries recompiled to C and built for ARM64 Android', 720, 400],
     3: ['lnreader-glossary.svg', 'Diagram of the LNReader per-novel glossary', 720, 400]
   }
@@ -179,34 +179,38 @@ const desktopBlocks = {
     ]
   ],
 
-  'Retained': [
+  'Beeline': [
     // Intro
     [
-      ['stats', [['5', 'mastery levels per topic'], ['1 · 3 · 7', 'days between reviews'], ['$0', 'to start']]],
-      ['tags', ['Python', 'FastAPI', 'SymPy', 'Web app']]
+      ['tags', ['Rust', 'Tauri', 'JavaScript', 'Chrome extension', 'Windows']]
     ],
     // Demo
     [
       ['steps', [
-        ['Add your course.', 'Upload the syllabus, lecture notes and slides.'],
-        ['Get a plan.', 'Retained pulls out topics, the exam calendar and practice questions.'],
-        ['Attempt.', 'Work a problem before any help with its answer.'],
-        ['Fix it.', 'The tutor names what is wrong and hands the next step back.']
+        ['Pick an element.', 'Press Alt + Shift + C on your local site, then select the part you want to change.'],
+        ['Queue a note.', 'Describe the change and press Enter. Pins stay on your computer until you send them.'],
+        ['Send and review.', 'Follow the bee to see where your agent is working, then review each change on the page.']
       ]]
     ],
     // Inspiration
-    [],
+    [
+      ['p', 'I first made a small note tool for a web app I was building. Beeline turns that idea into an app that works on any site served from your own computer.']
+    ],
     // Implementation
     [
       ['list', [
-        'The model cannot unlock an answer key. Python does, and only after an attempt is logged.',
-        'Mastery is recomputed from an append-only evidence log, so the model cannot write a level directly.',
-        'Courses and learning records are plain Markdown files tracked in Git.'
+        'The extension works on pages served at localhost or 127.0.0.1, whatever framework they use.',
+        'You start a session by telling your agent to watch Beeline. It then waits until you send your pins.'
       ]]
     ],
     // Impact
     [
-      ['list', ['Starting mid-semester works: pick the unit you are on.', 'Photo checks for handwritten work.', 'Flashcards and practice are unlimited on every plan.']]
+      ['h', 'In the free preview'],
+      ['list', [
+        'Unlimited pins on your local sites.',
+        'Linked elements, for a change that involves two parts of a page.',
+        'Undo warns you if you have edited a file since your agent changed it.'
+      ]]
     ],
     // Check It Out
     []
@@ -251,9 +255,9 @@ const desktopBlocks = {
       ['stats', [['5', 'desktop themes'], ['6', 'swappable windows'], ['1', 'Krillion-style mobile dive']]],
       ['list', ['Forest, Space, Mountains, Postmodern and Snowdrift scenery, each drawn as shaded ASCII on one canvas.', 'Mobile opens with a “Name a CS Student” dive, inspired by krillion.io with the creator’s permission.', 'Next: more demos.']]
     ],
-    // Retained
+    // Beeline
     [
-      ['list', ['Live: course setup from your files, attempt-first tutoring, math checking and spaced review.', 'My role: co-founder.']]
+      ['list', ['Working: pins, batches, review on the page and undo.', 'Now: getting the private preview ready for testers.']]
     ],
     // LB3 Port
     [
@@ -267,7 +271,7 @@ const desktopBlocks = {
     [],
     // Brightspace
     [
-      ['list', ['Working: dashboard, courses, grades, calendar, Gradescope and Ed.', 'Next: Ed scores, once it’s confirmed where Ed stores them.']]
+      ['list', ['Working: dashboard, courses, grades, calendar, Gradescope and Ed.', 'Next: faster pages, saved what-if changes and a notice when a final grade is posted.']]
     ]
   ]
 };

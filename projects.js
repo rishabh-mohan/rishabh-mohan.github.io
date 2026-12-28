@@ -4,6 +4,21 @@ const labelsFor = project => project.sections || sections;
 
 const projects = [
   {
+    name: 'Beeline',
+    icon: 'beeline-icon.svg',
+    tagline: 'Pin notes on your local site and send them to Claude Code or Codex.',
+    detail: [
+      'Beeline lets you point at the part of a page you want changed and leave a note on it. Your coding agent makes the change, and you review it on the page.',
+      'The site has a short demo you can click through. A sample note changes a headline, then asks you to approve the result.',
+      'Three buttons on a page can all say “View trail”. Telling an agent which one you mean takes longer than pointing at it.',
+      'A Chrome extension draws the pins over your page. A Windows desktop app passes them to the agent you already use, so your site needs no extra code.',
+      'You can send several notes at once and check each fix where it happened. Undo restores the files your agent changed in the last batch.',
+      'Beeline is in private preview for Chrome on Windows. There is no public download yet, but you can try the demo on its site.'
+    ],
+    image: ['beeline-pin.webp', 'Beeline demo: a note pinned to a headline on a sample mountain website', 1140, 811],
+    links: [['Try Beeline', 'https://rishabh-mohan.github.io/beeline/']]
+  },
+  {
     name: 'Brightspace Canvas Wrapper',
     icon: 'brightspace-icon.png',
     tagline: 'A Chrome and Firefox extension that gives Brightspace a Canvas-style dashboard.',
@@ -19,21 +34,6 @@ const projects = [
     // Static build of the extension on its dev-server data (website-notes/tools/build-bsx-demo.js).
     embed: 'd2l/home/#/',
     links: [['Chrome Web Store', 'https://chromewebstore.google.com/detail/brightspace-canvas-wrappe/ediicphlmlkiglmhnmfdkinefbnbckbp'], ['Firefox Add-ons', 'https://addons.mozilla.org/en-US/firefox/addon/brightspace-canvas-wrapper/'], ['GitHub', 'https://github.com/rishabh-mohan/brightspace-canvas-wrapper']]
-  },
-  {
-    name: 'Retained',
-    icon: 'retained-icon.svg',
-    tagline: 'A tutor that makes you try first. Co-founded and built by Purdue students.',
-    detail: [
-      'Retained turns a syllabus, notes and course files into a tutored course with its own topics and exam dates. I’m a co-founder.',
-      'Ask for the answer and it asks for your attempt first. A symbolic math engine grades what you write, and the tutor points at the step to fix.',
-      'A chatbot that hands over the solution is easy to lean on and hard to learn from. Retained keeps each answer locked until you have tried the problem.',
-      'A FastAPI app where plain Python, not the model, enforces the answer lock and tracks mastery. SymPy checks math in a sandboxed process.',
-      'Topics move from not assessed to retained as you solve them with fewer hints. Reviews come back 1, 3 and 7 days later, with a mock exam before each test.',
-      'Try it at retained.space. There is a free plan.'
-    ],
-    image: ['retained-home.png', 'Retained landing page: Upload your syllabus. Get a tutor that makes you try first.', 1200, 750],
-    links: [['retained.space', 'https://retained.space']]
   },
   {
     name: 'LB3 Android Port',
@@ -76,10 +76,10 @@ const projects = [
     name: 'Currently Working On',
     tagline: 'What I’m building, contributing to and reading.',
     // This window is a list of current things, so each section is named after one.
-    sections: ['This Site', 'Retained', 'LB3 Port', 'LNReader', 'Reading', 'Brightspace'],
+    sections: ['This Site', 'Beeline', 'LB3 Port', 'LNReader', 'Reading', 'Brightspace'],
     detail: [
       'This portfolio: six windows you can rearrange, framed by ASCII scenery that changes theme on every shuffle.',
-      'Co-building Retained, a tutor that asks for your attempt before it helps, at retained.space.',
+      'Building Beeline, which lets you pin notes on your local site for Claude Code or Codex to fix. It is in private preview.',
       'Recompiling LEGO Batman 3 for ARM64 Android, with its own x86-to-C recompiler and runtime.',
       'Contributing to LNReader, an open-source light novel reader for Android. One pull request is merged and a per-novel glossary is in review.',
       'What I’m reading now. I also wrote rr-scraper to take Royal Road serials offline as TXT, PDF or EPUB.',
@@ -95,17 +95,17 @@ const projects = [
     ],
     art: '+---+ +---+ +---+\n| 1 | | 2 | | 3 |\n+---+ +---+ +---+\n| 4 | | 5 | | 6 |\n+---+ +---+ +---+',
     artAlt: 'Diagram: six numbered windows in a three-by-two grid',
-    links: [['GitHub', 'https://github.com/rishabh-mohan'], ['LNReader pull requests', 'https://github.com/lnreader/lnreader/pulls?q=author%3Arishabh-mohan'], ['rr-scraper on GitHub', 'https://github.com/rishabh-mohan/rr-scraper']]
+    links: [['Beeline', 'https://rishabh-mohan.github.io/beeline/'], ['GitHub', 'https://github.com/rishabh-mohan'], ['LNReader pull requests', 'https://github.com/lnreader/lnreader/pulls?q=author%3Arishabh-mohan'], ['rr-scraper on GitHub', 'https://github.com/rishabh-mohan/rr-scraper']]
   },
   {
     name: 'Resume',
-    tagline: 'Co-founder of Retained and Purdue CS student.',
+    tagline: 'Purdue CS student who builds browser extensions, Android apps and developer tools.',
     sections: ['Skills', 'Experience', 'Academics', 'Projects', 'Tutoring', 'Full Resume'],
     detail: [
       'Languages: Java, JavaScript, Dart, Python, HTML/CSS. Frameworks: Node.js, Flutter, Playwright, FastAPI, Cheerio, PDFKit, JSZip. Tools: Git, GitHub Actions, WebExtensions, JSON, ADB, Regex. Familiar: SQL (basic joins), R, LaTeX.',
-      'Co-founder of Retained (2026 – present), an AI tutor at retained.space. Previously Technical Systems Analyst Intern at Ayris Global (May 2024 – July 2026, part-time; full-time summers): led a two-person team that drafted the provisional patent application for the Assure PAT payment-testing platform, ran functional and visual QA, and helped present it to Discover’s certification teams.',
-      'B.S. in Computer Science at Purdue University, expected May 2029. Adlai E. Stevenson High School, Highest Honors, 4.25 weighted GPA.',
-      'Brightspace Canvas Wrapper (Chrome and Firefox extension), Retained (AI tutoring web app), LB3 Android Port (x86-to-C static recompilation), d31 + Pack Studio (Flutter simulation engine and editor), rr-scraper (Node.js offline-reading exporter), and Gemini Bridge (Python OpenAI-compatible server).',
+      'Technical Systems Analyst Intern at Ayris Global (May 2024 – July 2026, part-time; full-time summers): led a two-person team that drafted the provisional patent application for the Assure PAT payment-testing platform, ran functional and visual QA, and helped present it to Discover’s certification teams.',
+      'B.S. in Computer Science at Purdue University, 3.92 GPA, expected May 2029. Adlai E. Stevenson High School, Highest Honors, 4.25 weighted GPA.',
+      'Beeline (visual feedback tool for coding agents), Brightspace Canvas Wrapper (Chrome and Firefox extension), LB3 Android Port (x86-to-C static recompilation), d31 + Pack Studio (Flutter simulation engine and editor), rr-scraper (Node.js offline-reading exporter), Better Google Home (smart display interface for Home Assistant), and Gemini Bridge (Python OpenAI-compatible server).',
       'Lead Math Tutor at Eye Level Learning Center (Nov 2024 – Aug 2026): tutored 200+ students from pre-K through trigonometry and redesigned a grading workflow most tutors adopted.',
       'Download the full one-page resume as a PDF, or find me on LinkedIn and GitHub.'
     ],

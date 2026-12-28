@@ -16,9 +16,8 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const supported = matchMedia('(min-width: 900px) and (min-height: 640px) and (aspect-ratio > 5/4)');
 // ?view=krillion shows the mobile page instead; the grid, its keys and the scenery stay idle.
 const krillView = document.documentElement.classList.contains('krill-view');
-// Start with Brightspace Canvas Wrapper (project 0) in slot 1 (the Demo slot) on initial load.
+// Windows open in projects.js order. Brightspace Canvas Wrapper is second there, so its live demo opens in the Demo slot.
 const order = projects.map((_, index) => index);
-if (order.length > 1) [order[0], order[1]] = [order[1], order[0]];
 let selected = null;
 let openSlot = null;
 let closingCleanup = null;

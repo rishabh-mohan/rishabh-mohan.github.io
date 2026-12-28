@@ -1,5 +1,5 @@
 // Mobile copy checked against public repository READMEs and local project READMEs, December 2026.
-// Public sources: github.com/rishabh-mohan/{brightspace-canvas-wrapper,d31,pack-studio,LB3_Android,rr-scraper,hydrogen-bridge,purdue-registration-planner}.
+// Public sources: github.com/rishabh-mohan/{brightspace-canvas-wrapper,beeline,d31,pack-studio,LB3_Android,rr-scraper,better-google-home,hydrogen-bridge,purdue-registration-planner}.
 // Additional local sources: canvas-personal, purdue/purdue-course-request-planner.
 // Shared introductions live in projects.js; these are mobile-only supporting details.
 // Order highlights by everyday usefulness, not implementation effort or release history.
@@ -21,12 +21,12 @@ const mobileProjectDetails = {
       'Make your own campaigns with Pack Studio: edit characters, places, items and story choices through Android forms.'
     ]
   },
-  'Retained': {
-    stack: ['Python', 'FastAPI', 'SymPy'],
+  'Beeline': {
+    stack: ['Rust', 'Tauri', 'JavaScript', 'Chrome extension'],
     highlights: [
-      'Upload a syllabus and course files to get topics, exam dates and practice questions.',
-      'Answers stay locked until you attempt the problem, and a math engine grades the work.',
-      'Spaced reviews bring topics back 1, 3 and 7 days later.'
+      'Point at an element and write a note, so you don’t have to describe which button you mean.',
+      'Send several notes to Claude Code or Codex at once.',
+      'Approve each change on the page, or undo the last batch.'
     ]
   },
   'LB3 Android Port': {
@@ -42,8 +42,17 @@ const mobileProjectDetails = {
 // Repository links for the one-line "Also built" entries taken from the resume text.
 const mobileBuildLinks = {
   'rr-scraper': 'https://github.com/rishabh-mohan/rr-scraper',
+  'Better Google Home': 'https://github.com/rishabh-mohan/better-google-home',
   'Gemini Bridge': 'https://github.com/rishabh-mohan/hydrogen-bridge'
 };
+
+// "Currently working on", after the project cards: [name, what is happening now, link label, address].
+const mobileNow = [
+  ['Beeline', 'Getting the private preview ready for testers.', 'Beeline', 'https://rishabh-mohan.github.io/beeline/'],
+  ['Brightspace Canvas Wrapper', 'Faster pages, saved what-if changes and a notice when a final grade is posted.', 'GitHub', 'https://github.com/rishabh-mohan/brightspace-canvas-wrapper'],
+  ['LB3 Android Port', 'Recompiling LEGO Batman 3 for ARM64 Android.', 'GitHub', 'https://github.com/rishabh-mohan/LB3_Android'],
+  ['LNReader', 'One pull request is merged, and a per-novel glossary is in review.', 'Pull requests', 'https://github.com/lnreader/lnreader/pulls?q=author%3Arishabh-mohan']
+];
 
 const mobileAdditionalProjects = [
   {
@@ -60,14 +69,8 @@ const mobileAdditionalProjects = [
 
 // Background facts from the resume and applicant profile; no inferred proficiency ratings.
 const mobileBackground = {
-  intro: 'I’m Rishabh, a computer science student at Purdue. I build tools for everyday tasks, from keeping up with coursework to studying for exams. I co-founded Retained, an AI tutor. My experience also includes testing payment software and helping students learn math.',
+  intro: 'I’m Rishabh, a computer science student at Purdue. I build tools for everyday tasks, such as keeping up with coursework and fixing web pages. I’m building Beeline, which sends notes from a page to a coding agent. My experience also includes testing payment software and helping students learn math.',
   experience: [
-    {
-      role: 'Co-founder', org: 'Retained', dates: '2026 – present',
-      bullets: [
-        'Co-building an AI tutor that makes students attempt a problem before it helps, live at retained.space.'
-      ]
-    },
     {
       role: 'Technical Systems Analyst Intern', org: 'Ayris Global', dates: 'May 2024 – July 2026 (part-time; full-time summers)',
       bullets: [
@@ -90,7 +93,7 @@ const mobileBackground = {
     { name: 'Testing & collaboration', description: 'Reproducing issues, checking behavior and communicating changes.', tools: ['Functional QA', 'Visual QA', 'Git', 'GitHub Actions', 'Python'] }
   ],
   education: [
-    { school: 'Purdue University', qualification: 'B.S. in Computer Science', note: 'Expected May 2029 · accelerated degree plan' },
+    { school: 'Purdue University', qualification: 'B.S. in Computer Science', note: '3.92 GPA · Expected May 2029 · accelerated degree plan' },
     { school: 'Adlai E. Stevenson High School', qualification: 'Highest Honors', note: '4.25 weighted GPA' }
   ]
 };

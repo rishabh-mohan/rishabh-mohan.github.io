@@ -207,14 +207,15 @@
   /* Resume. */
   #mobile .section-intro { margin: 8px 0 4px; font: 14px/1.6 "IBM Plex Mono", ui-monospace, monospace; color: var(--m-muted2); letter-spacing: 0; }
   #mobile .resume .block + .block { padding-top: 22px; border-top: 1px solid #1b3050; }
-  #mobile .resume h4 { font-weight: normal; }
+  #mobile .now { padding-top: 10px; }
+  #mobile .resume h4, #mobile .now h4 { font-weight: normal; }
   #mobile .experience-points { padding-left: 18px; }
   #mobile .experience-points li + li { margin-top: 10px; }
   #mobile .resume .skill-group { margin-bottom: 22px; }
   #mobile .resume .skill-group .body { margin: 6px 0 10px; }
   #mobile .resume .plain .org { margin-top: 5px; }
   .resume .block { margin-bottom: 26px; }
-  .resume h3 { font: inherit; font-size: 24px; letter-spacing: 3px; color: var(--m-gold); margin: 0 0 12px; text-shadow: 0 0 12px rgba(255,209,102,.35); }
+  .resume h3, .now h3 { font: inherit; font-size: 24px; letter-spacing: 3px; color: var(--m-gold); margin: 0 0 12px; text-shadow: 0 0 12px rgba(255,209,102,.35); }
   .role { margin: 0; font-size: 21px; line-height: 1.15; color: var(--m-text); }
   .org { margin: 0; font-size: 17px; color: var(--m-cyan); }
   .timeline { list-style: none; margin: 0; padding: 0 0 0 22px; border-left: 2px dashed rgba(125,147,184,.35); }
