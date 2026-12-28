@@ -4,21 +4,6 @@ const labelsFor = project => project.sections || sections;
 
 const projects = [
   {
-    name: 'Beeline',
-    icon: 'beeline-icon.svg',
-    tagline: 'Pin notes on your local site and send them to Claude Code or Codex.',
-    detail: [
-      'Beeline lets you point at the part of a page you want changed and leave a note on it. Your coding agent makes the change, and you review it on the page.',
-      'The site has a short demo you can click through. A sample note changes a headline, then asks you to approve the result.',
-      'Three buttons on a page can all say “View trail”. Telling an agent which one you mean takes longer than pointing at it.',
-      'A Chrome extension draws the pins over your page. A Windows desktop app passes them to the agent you already use, so your site needs no extra code.',
-      'You can send several notes at once and check each fix where it happened. Undo restores the files your agent changed in the last batch.',
-      'Beeline is in private preview for Chrome on Windows. There is no public download yet, but you can try the demo on its site.'
-    ],
-    image: ['beeline-pin.webp', 'Beeline demo: a note pinned to a headline on a sample mountain website', 1140, 811],
-    links: [['Try Beeline', 'https://rishabh-mohan.github.io/beeline/']]
-  },
-  {
     name: 'Brightspace Canvas Wrapper',
     icon: 'brightspace-icon.png',
     tagline: 'A Chrome and Firefox extension that gives Brightspace a Canvas-style dashboard.',
@@ -36,13 +21,28 @@ const projects = [
     links: [['Chrome Web Store', 'https://chromewebstore.google.com/detail/brightspace-canvas-wrappe/ediicphlmlkiglmhnmfdkinefbnbckbp'], ['Firefox Add-ons', 'https://addons.mozilla.org/en-US/firefox/addon/brightspace-canvas-wrapper/'], ['GitHub', 'https://github.com/rishabh-mohan/brightspace-canvas-wrapper']]
   },
   {
+    name: 'Beeline',
+    icon: 'beeline-icon.svg',
+    tagline: 'Pin notes on your local site and send them to Claude Code or Codex.',
+    detail: [
+      'Beeline lets you point at the part of a page you want changed and leave a note on it. Your coding agent makes the change, and you review it on the page. I designed it and directed AI coding agents to build it.',
+      'The site has a short demo you can click through. A sample note changes a headline, then asks you to approve the result.',
+      'Three buttons on a page can all say “View trail”. Telling an agent which one you mean takes longer than pointing at it.',
+      'A Chrome extension draws the pins over your page. A Windows desktop app passes them to the agent you already use, so your site needs no extra code.',
+      'You can send several notes at once and check each fix where it happened. Undo restores the files your agent changed in the last batch.',
+      'Beeline is in private preview for Chrome on Windows. There is no public download yet, but you can try the demo on its site.'
+    ],
+    image: ['beeline-pin.webp', 'Beeline demo: a note pinned to a headline on a sample mountain website', 1140, 811],
+    links: [['Try Beeline', 'https://rishabh-mohan.github.io/beeline/']]
+  },
+  {
     name: 'LB3 Android Port',
     icon: 'lb3-icon.svg',
     tagline: 'A clean-room static recompilation of LEGO Batman 3 (PC) for ARM64 Android.',
     detail: [
-      'A port that lifts the PC game’s x86 code into C and builds it natively for Android. You supply the files from your own Steam copy.',
+      'A port that lifts the PC game’s x86 code into C and builds it natively for Android. You supply the files from your own Steam copy. I directed AI coding agents to build it.',
       'Lift the binaries with one Python command, build the APK with Gradle, then copy your game files to the phone. Gamepads and touch controls both work.',
-      'Toby’s LBM_Android showed that static x86-to-C recompilation could bring PC LEGO games to Android. This project writes its own recompiler and runtime.',
+      'Toby’s LBM_Android showed that static x86-to-C recompilation could bring PC LEGO games to Android. This project has its own recompiler and runtime.',
       'A Python recompiler turns 104,291 functions into C11. A small VM, Win32 replacements and a Direct3D 9 to Vulkan bridge run the result.',
       'Loose-file mods load over the packed archives without unpacking them. The performance build has no frame cap, and the eco build caps at 30 FPS to run cooler.',
       'Read the architecture and build steps on GitHub.'
@@ -55,7 +55,7 @@ const projects = [
     icon: ['d31-icon.png', 'pack-studio-icon.png'],
     tagline: 'Balance study, work and rest, then create your own campaigns with Pack Studio.',
     detail: [
-      'A playable life-sim prototype about preparing for exams. Pack Studio is the Android app for making your own campaigns.',
+      'A playable life-sim prototype about preparing for exams. Pack Studio is the Android app for making your own campaigns. I designed, directed and debugged both with AI assistance.',
       'd31 is an independent reimplementation of Korean Student Simulator’s 31-Day Mode. Play the original game to see what it recreates.',
       '31-Day Mode has no way to add your own content. d31 keeps only the rules in its engine, so a new campaign is just data.',
       'Pack Studio lets creators edit characters, places, items and story choices through forms. The Flutter game reads those campaigns from JSON content packs.',
@@ -78,9 +78,9 @@ const projects = [
     // This window is a list of current things, so each section is named after one.
     sections: ['LNReader', 'Glossary', 'Google Home', 'This Site', 'Reading', 'Links'],
     detail: [
-      'Contributing to LNReader, an open-source light novel reader for Android. My first merged change opens Global Search when you tap the Browse tab again.',
+      'Contributing to LNReader, an open-source light novel reader for Android. My first merged change, made with AI agents, opens Global Search when you tap the Browse tab again.',
       'A per-novel glossary for LNReader that fixes translated names and terms. It is in review.',
-      'Better Google Home brings the old Google Home features back to a Lenovo Smart Display, using LANovo and Home Assistant.',
+      'Better Google Home brings the old Google Home features back to a Lenovo Smart Display, using LANovo and Home Assistant. I directed AI coding agents to build it.',
       'This portfolio has six windows you can rearrange. The ASCII scenery around them changes theme on every shuffle.',
       'What I’m reading now. I also wrote rr-scraper to take Royal Road serials offline as TXT, PDF or EPUB.',
       'Pull requests and code for the things in this window.'
@@ -100,11 +100,11 @@ const projects = [
     tagline: 'Purdue CS student who builds browser extensions, Android apps and developer tools.',
     sections: ['Skills', 'Experience', 'Academics', 'Projects', 'Tutoring', 'Full Resume'],
     detail: [
-      'Languages: Java, JavaScript, TypeScript, Python, Dart, C/C++, HTML/CSS. Frameworks: Node.js, Flutter, React Native, FastAPI, Playwright, Android NDK, Vulkan. Tools: Git, GitHub Actions, WebExtensions, JSON, ADB, Regex. Familiar: SQL (basic joins), R, LaTeX.',
+      'The languages and tools I work with, and the ones I’ve used while directing AI coding agents.',
       'I was a Technical Systems Analyst Intern at Ayris Global from May 2024 to July 2026, part-time during school and full-time in summer. I worked on Assure PAT, a payment-testing platform.',
-      'B.S. in Computer Science at Purdue University, 3.92 GPA, expected May 2029 on an accelerated degree plan. Adlai E. Stevenson High School, Highest Honors, 4.25 weighted GPA.',
-      'Beeline (visual feedback tool for coding agents), Brightspace Canvas Wrapper (Chrome and Firefox extension), LB3 Android Port (x86-to-C static recompilation), d31 + Pack Studio (Flutter simulation engine and editor), Better Google Home (smart display interface for Home Assistant), rr-scraper (Node.js offline-reading exporter), and Gemini Bridge (Python OpenAI-compatible server).',
-      'I was Lead Math Tutor at Eye Level Learning Center from November 2024 to August 2026. I tutored 200+ students, from pre-K through trigonometry, and redesigned a grading workflow that most tutors adopted.',
+      'B.S. in Computer Science at Purdue University, 3.92 GPA, expected May 2029. I’m a first-year on an accelerated plan. Coursework: Object-Oriented Programming (Java) and Statistics. Adlai E. Stevenson High School, Highest Honors, May 2026.',
+      'My own projects first, then the ones where I directed AI coding agents.',
+      'I was Lead Math Tutor at Eye Level Learning Center from November 2024 to August 2026. I tutored 200+ students, from pre-K through trigonometry, and redesigned a paper grading workflow that most tutors adopted.',
       'Download the full one-page resume as a PDF, or find me on LinkedIn and GitHub.'
     ],
     art: ' ____________\n|            |\n|   RESUME   |\n|  --------  |\n|  --------  |\n|  -----     |\n|____________|',

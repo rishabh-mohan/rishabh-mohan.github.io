@@ -57,8 +57,7 @@ const posts = [];
     image ? picture(image) : '',
     links([[label, href]]))));
 
-  // Resume, from the Resume window's sections: 0 Skills, 1 Experience, 2 Academics, 3 Projects, 4 Tutoring.
-  const resume = projects.find(project => project.name === 'Resume').detail;
+  // Resume, from mobileBackground.
   const block = (title, ...kids) => el('div', { className: 'block' }, el('h3', { textContent: title }), ...kids);
   const job = entry => el('li', { className: 'job' },
     el('p', { className: 'when', textContent: entry.dates }),
@@ -73,19 +72,9 @@ const posts = [];
     el('h4', { className: 'role', textContent: entry.school }),
     el('p', { className: 'org', textContent: entry.qualification }),
     el('p', { className: 'body', textContent: entry.note })));
-  // "Name (what it is), ..." -> a list with the description dimmed.
-  // Skip the projects already shown as cards or under "Currently working on".
-  const featured = new Set([...projects.slice(0, 4).map(project => project.name), ...mobileNow.map(([name]) => name)]);
-  const builds = resume[3].replace(/\.$/, '').split(/, (?:and )?/)
-    .filter(item => !featured.has(item.replace(/ \(.*\)$/, ''))).map(item => {
-    const [, name, what] = /^(.+?) \((.+)\)$/.exec(item) || [, item, ''];
-    return el('li', {}, el('span', { className: 'role', textContent: name }), what ? el('span', { className: 'org', textContent: ` ${what}` }) : '',
-      mobileBuildLinks[name] ? links([['GitHub', mobileBuildLinks[name]]]) : '');
-  });
-  builds.push(...mobileAdditionalProjects.map(project => el('li', {},
+  const builds = mobileAdditionalProjects.map(project => el('li', {},
     el('span', { className: 'role', textContent: project.name }), el('span', { className: 'org', textContent: ` ${project.description}` }),
-    ...(project.links.length ? [links(project.links)] : [])
-  )));
+    links(project.links)));
   root.querySelector('.resume').append(
     block('A little background', el('p', { className: 'body', textContent: mobileBackground.intro })),
     block('Experience', el('ol', { className: 'timeline' }, ...mobileBackground.experience.map(job))),

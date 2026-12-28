@@ -47,7 +47,7 @@ const sectionImages = {
 
 const sampleData = 'Sample courses from the extension’s own dev server.';
 
-// Beeline and Brightspace get the most detail, then LB3, then d31.
+// Detail follows the order in projects.js: Brightspace, Beeline, LB3, then d31.
 const desktopBlocks = {
   'Brightspace Canvas Wrapper': [
     // Intro
@@ -158,8 +158,6 @@ const desktopBlocks = {
         'Asks you to review each change on the page, next to the note that asked for it.',
         'Restores the files from the last batch if you don’t like the result.'
       ]],
-      ['h', 'Who it’s for'],
-      ['p', 'Anyone building a site with a coding agent. It suits the small visual fixes that are easy to see and slow to describe: spacing, wording, colors, a button in the wrong place.'],
       ['h', 'Next'],
       ['p', 'Getting the private preview ready for testers, then a public download.'],
       ['tags', ['Rust', 'Tauri', 'JavaScript', 'Chrome extension', 'Windows']]
@@ -179,12 +177,7 @@ const desktopBlocks = {
     // Inspiration
     [
       ['p', 'I first made a small note tool for a web app I was building. Beeline turns that idea into an app that works on any site served from your own computer.'],
-      ['h', 'The same request, two ways'],
-      ['list', [
-        'In a chat: “On the pricing page, the second View trail button, the one under the photo, not the one in the header. Make it match the others.”',
-        'With a pin: click the button and type “match the others”.'
-      ]],
-      ['p', 'Review has the same problem in reverse. After an agent changes six things, you have to find all six. Beeline keeps each result on the element you pinned.']
+      ['p', 'Reviewing is slow too. After an agent changes six things, you have to find all six. Beeline keeps each result on the element you pinned.']
     ],
     // Implementation
     [
@@ -209,9 +202,7 @@ const desktopBlocks = {
         'Batch sending, so one trip to the agent covers a whole page of notes.',
         'Linked elements, for a change that involves two parts of a page.',
         'Undo for the last batch. If you have edited one of those files since, Beeline warns you before restoring it.'
-      ]],
-      ['h', 'What stays the same'],
-      ['p', 'You keep your own agent, editor and framework. Beeline needs no account, and there is nothing to remove from your site before you ship it.']
+      ]]
     ],
     // Check It Out
     [
@@ -239,7 +230,7 @@ const desktopBlocks = {
     ],
     // Inspiration
     [
-      ['p', 'Credit to Toby for pioneering this approach in LBM_Android. All the recompiler, VM, audio and graphics bridge code here was written from scratch.']
+      ['p', 'Credit to Toby for pioneering this approach in LBM_Android. The recompiler, VM, audio and graphics bridge code here is new, not taken from that project.']
     ],
     // Implementation
     [
@@ -298,11 +289,19 @@ if (typeof mobileBackground !== 'undefined') {
     bg.experience.filter(job => !/Tutor/.test(job.role)).flatMap(job => [['list', job.bullets]]),
     [],
     [
-      ['h', 'Beeline'],
-      ['p', 'You pin notes on your local site, Claude Code or Codex makes the changes, and you review each one on the page. I built the Chrome extension and the Windows desktop app.'],
-      ['img', 'beeline-review.webp', 'Beeline demo: the changed headline with its pin marked done and an Approve button', 1140, 811, 'Reviewing a finished change in the Beeline demo.'],
-      ['h', 'Brightspace Canvas Wrapper'],
-      ['p', 'About 20 people use it. It puts Brightspace, Gradescope and Ed Discussion in one Canvas-style dashboard, merges duplicate assignments and works out what-if grades. It is published on the Chrome Web Store and Firefox Add-ons.']
+      ['h', 'Projects'],
+      ['list', [
+        'Brightspace Canvas Wrapper: a published browser extension with about 20 users. It adds a Canvas-style dashboard, merges Gradescope and Ed Discussion work, and estimates what-if grades. 18 test files cover its logic.',
+        'rr-scraper: a command-line tool that saves web fiction as TXT, PDF or EPUB. Reruns fetch only the files that are missing.',
+        'gemini-api: a command-line client that drives the Gemini Enterprise web app through Playwright.'
+      ]],
+      ['h', 'AI-directed projects'],
+      ['list', [
+        'Beeline: a Windows app and Chrome extension for pinning UI fixes to a local site and sending them to Claude Code or Codex.',
+        'LEGO Batman 3 Android Port: a static recompiler and runtime that turn a PC game into a native ARM64 Android app.',
+        'd31 + Pack Studio: a simulation engine that loads all its content from JSON, and an Android editor for it.',
+        'LNReader: a merged Global Search shortcut, and a glossary for translated names in review.'
+      ]]
     ],
     [],
     []

@@ -18,9 +18,9 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="assets/fonts/ibm-plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=dec28o">
+  <link rel="stylesheet" href="styles.css?v=dec28r">
   <!-- The small-screen condition lives on the link, so ?view=krillion can switch the mobile page on at any size. -->
-  <link rel="stylesheet" href="mobile.css?v=dec28o" id="mobile-css" media="(max-width: 899px), (max-height: 639px), (max-aspect-ratio: 5/4)">
+  <link rel="stylesheet" href="mobile.css?v=dec28r" id="mobile-css" media="(max-width: 899px), (max-height: 639px), (max-aspect-ratio: 5/4)">
   <script>if (/[?&]view=krillion\b/.test(location.search)) { document.documentElement.classList.add('krill-view'); document.getElementById('mobile-css').media = 'all'; }</script>
   <!-- If the opening is about to play, hold the page at the top from the first frame, before dive.js loads. dive.js releases it. -->
   <script>(() => {
@@ -31,16 +31,16 @@
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches || /^#cam=/.test(location.hash);
     if (!still && (html.classList.contains('krill-view') || (small && !seen))) { html.classList.add('dive-lock'); scrollTo(0, 0); }
   })();</script>
-  <script defer src="projects.js?v=dec28o"></script>
-  <script defer src="mobile-content.js?v=dec28o"></script>
-  <script defer src="mobile.js?v=dec28o"></script>
+  <script defer src="projects.js?v=dec28r"></script>
+  <script defer src="mobile-content.js?v=dec28r"></script>
+  <script defer src="mobile.js?v=dec28r"></script>
   <script defer src="dive.js?v=dprcap1"></script>
   <script defer src="corner-art.js"></script>
   <script defer src="postmodern-eye.js"></script>
   <script defer src="postmodern-ships.js"></script>
   <script defer src="theme-icon.js"></script>
-  <script defer src="desktop-content.js?v=dec28o"></script>
-  <script defer src="app.js?v=dec28o"></script>
+  <script defer src="desktop-content.js?v=dec28r"></script>
+  <script defer src="app.js?v=dec28r"></script>
 </head>
 <body>
   <canvas id="forest" aria-hidden="true"></canvas>
