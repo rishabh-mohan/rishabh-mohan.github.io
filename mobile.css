@@ -130,6 +130,8 @@
     box-shadow: 0 0 0 3px #050a14, 0 0 0 6px var(--m-pink), 0 5px 0 6px #123048, 0 0 24px 6px rgba(255,93,143,.35);
   }
   .credit { position: absolute; z-index: 3; left: 0; right: 0; bottom: 18px; text-align: center; font-size: 15px; color: var(--m-muted); }
+  /* Taller tap areas for the webring; the row keeps its height. */
+  .credit .ring a { padding-block: 17px; margin-block: -17px; }
   .replay { font: inherit; color: var(--m-cyan); background: none; border: 0; padding: 6px 4px; cursor: pointer; text-decoration: underline; }
   .replay:focus-visible { outline: 2px solid var(--m-pink); outline-offset: 2px; }
 
@@ -202,6 +204,7 @@
   #mobile .project-highlights li + li { margin-top: 10px; }
   #mobile .plain .body { margin-top: 8px; }
   #mobile .plain .links { margin-top: 14px; }
+  #mobile .plain .media { margin: 10px 0 0; }
   .links { display: flex; flex-wrap: wrap; gap: 16px; margin: 0; padding: 4px 4px 6px; }
 
   /* Resume. */

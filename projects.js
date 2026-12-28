@@ -23,9 +23,9 @@ const projects = [
     icon: 'brightspace-icon.png',
     tagline: 'A Chrome and Firefox extension that gives Brightspace a Canvas-style dashboard.',
     detail: [
-      'A browser extension that brings courses, deadlines and grades into one Canvas-style dashboard for Brightspace students. Available for Chrome and Firefox.',
+      'A browser extension that brings courses, deadlines and grades into one Canvas-style dashboard for Brightspace students. About 20 people use it, on Chrome and Firefox.',
       'The real extension, running on two made-up classes. Open a course to browse its modules, assignments and announcements, try what-if grades, or check the calendar.',
-      'Coursework is often spread across several sites. The wrapper brings Brightspace, Gradescope and Ed Discussion together, combining matching assignments to avoid duplicate reminders.',
+      'Coursework is often spread across several sites. The wrapper puts Brightspace, Gradescope and Ed Discussion in one place and merges matching assignments, so you get one reminder for each.',
       'The JavaScript extension uses an existing school sign-in to show course modules, pinned resources, file submissions and discussion replies in one interface.',
       'Students can plan ahead with a shared calendar and estimate grade outcomes with what-if scores that account for dropped assignments.',
       'Install from the Chrome Web Store or Firefox Add-ons, or explore the source on GitHub.'
@@ -44,10 +44,10 @@ const projects = [
       'Lift the binaries with one Python command, build the APK with Gradle, then copy your game files to the phone. Gamepads and touch controls both work.',
       'Toby’s LBM_Android showed that static x86-to-C recompilation could bring PC LEGO games to Android. This project writes its own recompiler and runtime.',
       'A Python recompiler turns 104,291 functions into C11. A small VM, Win32 replacements and a Direct3D 9 to Vulkan bridge run the result.',
-      'Loose-file mods load over the packed archives without unpacking them, and separate performance and eco builds trade frame rate for heat.',
+      'Loose-file mods load over the packed archives without unpacking them. The performance build has no frame cap, and the eco build caps at 30 FPS to run cooler.',
       'Read the architecture and build steps on GitHub.'
     ],
-    image: ['lb3-pipeline.svg', 'Diagram: your x86 game binaries are recompiled to C and built as an ARM64 Android app', 720, 400],
+    image: ['lb3-pipeline.svg', 'Diagram: your x86 game binaries are recompiled to C and built as an ARM64 Android app', 720, 330],
     links: [['LB3_Android on GitHub', 'https://github.com/rishabh-mohan/LB3_Android']]
   },
   {
@@ -55,9 +55,9 @@ const projects = [
     icon: ['d31-icon.png', 'pack-studio-icon.png'],
     tagline: 'Balance study, work and rest, then create your own campaigns with Pack Studio.',
     detail: [
-      'A playable life-sim prototype where daily choices shape a character’s progress. Manage time, money and stamina, prepare for exams, and explore branching stories. Pack Studio lets you create your own campaigns on Android.',
+      'A playable life-sim prototype about preparing for exams. Pack Studio is the Android app for making your own campaigns.',
       'd31 is an independent reimplementation of Korean Student Simulator’s 31-Day Mode. Play the original game to see what it recreates.',
-      'Rebuilt from 31-Day Mode, the simulation balances study, work and rest against time, money and stamina. Branching encounters respond to choices and game state.',
+      '31-Day Mode has no way to add your own content. d31 keeps only the rules in its engine, so a new campaign is just data.',
       'Pack Studio lets creators edit characters, places, items and story choices through forms. The Flutter game reads those campaigns from JSON content packs.',
       'Creators can start from an example campaign, add artwork and colors, and build a new scenario without changing engine code.',
       'Explore the game engine and the companion editor.'
@@ -76,14 +76,14 @@ const projects = [
     name: 'Currently Working On',
     tagline: 'What I’m building, contributing to and reading.',
     // This window is a list of current things, so each section is named after one.
-    sections: ['This Site', 'Beeline', 'LB3 Port', 'LNReader', 'Reading', 'Brightspace'],
+    sections: ['LNReader', 'Glossary', 'Google Home', 'This Site', 'Reading', 'Links'],
     detail: [
-      'This portfolio: six windows you can rearrange, framed by ASCII scenery that changes theme on every shuffle.',
-      'Building Beeline, which lets you pin notes on your local site for Claude Code or Codex to fix. It is in private preview.',
-      'Recompiling LEGO Batman 3 for ARM64 Android, with its own x86-to-C recompiler and runtime.',
-      'Contributing to LNReader, an open-source light novel reader for Android. One pull request is merged and a per-novel glossary is in review.',
+      'Contributing to LNReader, an open-source light novel reader for Android. My first merged change opens Global Search when you tap the Browse tab again.',
+      'A per-novel glossary for LNReader that fixes translated names and terms. It is in review.',
+      'Better Google Home brings the old Google Home features back to a Lenovo Smart Display, using LANovo and Home Assistant.',
+      'This portfolio has six windows you can rearrange. The ASCII scenery around them changes theme on every shuffle.',
       'What I’m reading now. I also wrote rr-scraper to take Royal Road serials offline as TXT, PDF or EPUB.',
-      'A Chrome and Firefox extension that brings courses, deadlines and what-if grades together. Find the code for my public projects on GitHub.'
+      'Pull requests and code for the things in this window.'
     ],
     // Currently Reading: [title, author, Goodreads page, cover in assets/].
     reading: [
@@ -93,20 +93,18 @@ const projects = [
       ['The Construction of Secret Hiding Places', 'Charles Robinson', 'https://www.goodreads.com/book/show/19440306', 'books/secret-hiding-places.webp'],
       ['Slumrat Rising: A Starbrite Man', 'Warby Picus', 'https://www.goodreads.com/book/show/199426024', 'books/slumrat-rising.webp']
     ],
-    art: '+---+ +---+ +---+\n| 1 | | 2 | | 3 |\n+---+ +---+ +---+\n| 4 | | 5 | | 6 |\n+---+ +---+ +---+',
-    artAlt: 'Diagram: six numbered windows in a three-by-two grid',
-    links: [['Beeline', 'https://rishabh-mohan.github.io/beeline/'], ['GitHub', 'https://github.com/rishabh-mohan'], ['LNReader pull requests', 'https://github.com/lnreader/lnreader/pulls?q=author%3Arishabh-mohan'], ['rr-scraper on GitHub', 'https://github.com/rishabh-mohan/rr-scraper']]
+    links: [['LNReader pull requests', 'https://github.com/lnreader/lnreader/pulls?q=author%3Arishabh-mohan'], ['Better Google Home on GitHub', 'https://github.com/rishabh-mohan/better-google-home'], ['rr-scraper on GitHub', 'https://github.com/rishabh-mohan/rr-scraper'], ['All my public code', 'https://github.com/rishabh-mohan']]
   },
   {
     name: 'Resume',
     tagline: 'Purdue CS student who builds browser extensions, Android apps and developer tools.',
     sections: ['Skills', 'Experience', 'Academics', 'Projects', 'Tutoring', 'Full Resume'],
     detail: [
-      'Languages: Java, JavaScript, Dart, Python, HTML/CSS. Frameworks: Node.js, Flutter, Playwright, FastAPI, Cheerio, PDFKit, JSZip. Tools: Git, GitHub Actions, WebExtensions, JSON, ADB, Regex. Familiar: SQL (basic joins), R, LaTeX.',
-      'Technical Systems Analyst Intern at Ayris Global (May 2024 – July 2026, part-time; full-time summers): led a two-person team that drafted the provisional patent application for the Assure PAT payment-testing platform, ran functional and visual QA, and helped present it to Discover’s certification teams.',
-      'B.S. in Computer Science at Purdue University, 3.92 GPA, expected May 2029. Adlai E. Stevenson High School, Highest Honors, 4.25 weighted GPA.',
-      'Beeline (visual feedback tool for coding agents), Brightspace Canvas Wrapper (Chrome and Firefox extension), LB3 Android Port (x86-to-C static recompilation), d31 + Pack Studio (Flutter simulation engine and editor), rr-scraper (Node.js offline-reading exporter), Better Google Home (smart display interface for Home Assistant), and Gemini Bridge (Python OpenAI-compatible server).',
-      'Lead Math Tutor at Eye Level Learning Center (Nov 2024 – Aug 2026): tutored 200+ students from pre-K through trigonometry and redesigned a grading workflow most tutors adopted.',
+      'Languages: Java, JavaScript, TypeScript, Python, Dart, C/C++, HTML/CSS. Frameworks: Node.js, Flutter, React Native, FastAPI, Playwright, Android NDK, Vulkan. Tools: Git, GitHub Actions, WebExtensions, JSON, ADB, Regex. Familiar: SQL (basic joins), R, LaTeX.',
+      'I was a Technical Systems Analyst Intern at Ayris Global from May 2024 to July 2026, part-time during school and full-time in summer. I worked on Assure PAT, a payment-testing platform.',
+      'B.S. in Computer Science at Purdue University, 3.92 GPA, expected May 2029 on an accelerated degree plan. Adlai E. Stevenson High School, Highest Honors, 4.25 weighted GPA.',
+      'Beeline (visual feedback tool for coding agents), Brightspace Canvas Wrapper (Chrome and Firefox extension), LB3 Android Port (x86-to-C static recompilation), d31 + Pack Studio (Flutter simulation engine and editor), Better Google Home (smart display interface for Home Assistant), rr-scraper (Node.js offline-reading exporter), and Gemini Bridge (Python OpenAI-compatible server).',
+      'I was Lead Math Tutor at Eye Level Learning Center from November 2024 to August 2026. I tutored 200+ students, from pre-K through trigonometry, and redesigned a grading workflow that most tutors adopted.',
       'Download the full one-page resume as a PDF, or find me on LinkedIn and GitHub.'
     ],
     art: ' ____________\n|            |\n|   RESUME   |\n|  --------  |\n|  --------  |\n|  -----     |\n|____________|',

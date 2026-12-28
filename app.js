@@ -99,6 +99,7 @@ function projectVisual(project, section, lazy = false) {
   }
   const desktopImage = typeof desktopImages !== 'undefined' && desktopImages[project.name];
   const asset = (section === 3 && project.extra) || desktopImage || project.image;
+  if (!asset && !project.art) return document.createDocumentFragment();
   if (!asset) {
     // Announce the diagram as one image instead of reading its punctuation aloud.
     const art = node('pre', project.art, 'art');
@@ -416,7 +417,7 @@ function demoFor(project) {
     link.href = 'https://play.google.com/store/apps/details?id=com.basakansoft.koreanstudentsimulator';
     link.target = '_blank';
     link.rel = 'noopener';
-    demo.append(node('p', 'd31 is an independent reimplementation of Korean Student Simulator’s 31-Day Mode, by Basakansoft. Play the original:'), link);
+    demo.append(node('p', 'The original game is by Basakansoft.'), link);
   } else {
     return null;
   }
@@ -444,7 +445,7 @@ function appendSectionExtras(target, project, section) {
       item.append(link);
       list.append(item);
     });
-    target.append(node('h3', 'Currently Reading'), list);
+    target.append(list);
   }
   if (section === 5 && project.links) {
     const links = node('ul');
@@ -486,7 +487,7 @@ function openProject(slot, pushHistory = true) {
     const paragraph = node('p', index === slot || reduced.matches ? project.detail[index] : '');
     part.append(node('h3', label), paragraph);
     if (index !== slot) incoming.push([paragraph, project.detail[index]]);
-    if (index === 0 || (index === slot && index !== 5) || index === 5 || (index === 3 && project.extra) || (index === 1 && project.embed) || sectionImageFor(project, index)) {
+    if (index === 0 || index === 5 || (index === 3 && project.extra) || (index === 1 && project.embed) || sectionImageFor(project, index)) {
       part.append(projectVisual(project, index, index !== slot));
     }
     appendSectionExtras(part, project, index);
@@ -2052,3 +2053,25 @@ window.addEventListener('resize', syncForest);
 updateMotionPreference();
 applyThemeIcon(currentTheme);
 syncFromHash();
+
+// Header icons are drawn in 2px cells. Text widths leave them at fractions of a pixel, so move each one onto a shared
+// 2px grid, with the krill and bee standing level with the Purdue Hackers logo. Uses left/top because a transform blurs them.
+(() => {
+  const nav = document.querySelector('.site-header nav');
+  const icons = [...nav.querySelectorAll('svg')];
+  const logo = nav.querySelector('.ring-home svg');
+  const even = value => Math.round(value / 2) * 2;
+  const snap = () => {
+    icons.forEach(icon => { icon.style.position = 'relative'; icon.style.left = icon.style.top = '0'; });
+    if (!logo.getBoundingClientRect().width) return;
+    const floor = even(logo.getBoundingClientRect().bottom + scrollY);
+    const moves = icons.map(icon => {
+      const box = icon.getBoundingClientRect(), x = box.left + scrollX, y = box.top + scrollY;
+      return [even(x) - x, icon.closest('.ring') ? even(y) - y : floor - box.height - y];
+    });
+    moves.forEach(([x, y], i) => { icons[i].style.left = x + 'px'; icons[i].style.top = y + 'px'; });
+  };
+  snap();
+  document.fonts.ready.then(snap);
+  addEventListener('resize', snap);
+})();

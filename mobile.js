@@ -8,6 +8,7 @@ const posts = [];
   const root = document.getElementById('mobile');
   const el = (tag, props = {}, ...kids) => { const node = Object.assign(document.createElement(tag), props); node.append(...kids); return node; };
   const links = list => el('p', { className: 'links' }, ...list.map(([text, href]) => el('a', { className: 'btn', href, textContent: `${text} ↗` })));
+  const picture = ([file, alt, width, height]) => el('figure', { className: 'media' }, el('img', { src: 'assets/' + file, alt, width, height, loading: 'lazy' }));
   const iconImg = icon => el('img', { className: 'project-icon', src: 'assets/' + icon, alt: '', width: 36, height: 36 });
   // "d31 + Pack Studio" with two icons puts each icon beside its own name.
   const headingParts = project => {
@@ -33,25 +34,27 @@ const posts = [];
       card.append(el('figure', { className: 'media screenshot-strip' }, ...project.gallery.map(([file, alt, width, height]) =>
         el('a', { href: 'assets/' + file, ariaLabel: 'Open full screenshot: ' + alt }, el('img', { src: 'assets/' + file, alt, width, height, loading: 'lazy' })))));
     } else if (project.image) {
-      const [file, alt, width, height] = project.image;
-      card.append(el('figure', { className: 'media' }, el('img', { src: 'assets/' + file, alt, width, height, loading: 'lazy' })));
+      card.append(picture(project.image));
     } else if (project.art) {
       card.append(el('figure', { className: 'media' }, el('pre', { textContent: project.art, role: 'img', ariaLabel: project.artAlt || project.name })));
     }
     card.append(el('p', { className: 'body', textContent: project.detail[0] }));
     if (more) {
+      if (more.image) card.append(picture(more.image));
       card.append(
         el('ul', { className: 'project-highlights body' }, ...more.highlights.map(text => el('li', { textContent: text }))),
         el('ul', { className: 'tags project-stack', ariaLabel: 'Technologies' }, ...more.stack.map(text => el('li', { textContent: text })))
       );
     }
+    if (more?.now) card.append(el('p', { className: 'body' }, el('b', { textContent: 'Next: ' }), more.now));
     card.append(links(project.links));
     return card;
   }));
 
-  root.querySelector('.now-list').append(...mobileNow.map(([name, text, label, href]) => el('li', {},
+  root.querySelector('.now-list').append(...mobileNow.map(([name, text, label, href, image]) => el('li', {},
     el('h4', { className: 'role', textContent: name }),
     el('p', { className: 'body', textContent: text }),
+    image ? picture(image) : '',
     links([[label, href]]))));
 
   // Resume, from the Resume window's sections: 0 Skills, 1 Experience, 2 Academics, 3 Projects, 4 Tutoring.
@@ -71,8 +74,8 @@ const posts = [];
     el('p', { className: 'org', textContent: entry.qualification }),
     el('p', { className: 'body', textContent: entry.note })));
   // "Name (what it is), ..." -> a list with the description dimmed.
-  // Skip the projects already shown as cards above.
-  const featured = new Set(projects.slice(0, 4).map(project => project.name));
+  // Skip the projects already shown as cards or under "Currently working on".
+  const featured = new Set([...projects.slice(0, 4).map(project => project.name), ...mobileNow.map(([name]) => name)]);
   const builds = resume[3].replace(/\.$/, '').split(/, (?:and )?/)
     .filter(item => !featured.has(item.replace(/ \(.*\)$/, ''))).map(item => {
     const [, name, what] = /^(.+?) \((.+)\)$/.exec(item) || [, item, ''];
@@ -80,8 +83,7 @@ const posts = [];
       mobileBuildLinks[name] ? links([['GitHub', mobileBuildLinks[name]]]) : '');
   });
   builds.push(...mobileAdditionalProjects.map(project => el('li', {},
-    el('p', { className: 'role', textContent: project.name }),
-    el('p', { className: 'body', textContent: project.description }),
+    el('span', { className: 'role', textContent: project.name }), el('span', { className: 'org', textContent: ` ${project.description}` }),
     ...(project.links.length ? [links(project.links)] : [])
   )));
   root.querySelector('.resume').append(
